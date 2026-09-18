@@ -6,16 +6,8 @@ import com.pricefinder.app.model.Product
 import com.pricefinder.app.model.Stock
 import kotlin.math.floor
 
-/**
- * Builds a plausible set of store listings for a product.
- *
- * This exists so the prototype has believable data without a network. It is seeded
- * from the product id, so the same product always produces the same offers — useful
- * for screenshots, demos and tests. Replace the whole object once you have a real feed.
- */
 object OfferGenerator {
 
-    /** Small deterministic PRNG (mulberry32). Same seed, same sequence, every run. */
     private class Rng(seed: Int) {
         private var a = seed
         fun next(): Double {
@@ -28,7 +20,7 @@ object OfferGenerator {
     }
 
     private fun seedOf(text: String): Int {
-        var h = -2128831035 // 2166136261 as a signed Int
+        var h = -2128831035
         for (ch in text) {
             h = h xor ch.code
             h *= 16777619
@@ -36,7 +28,6 @@ object OfferGenerator {
         return h
     }
 
-    /** Retail prices rarely land on round numbers; give each store a house style. */
     private val endings = listOf(0.99, 0.95, 0.90, 0.00, 0.50, 0.99)
 
     private fun pricePoint(value: Double, index: Int): Double =
@@ -44,19 +35,10 @@ object OfferGenerator {
 
     private val lowStockNotes = listOf("2 left", "3 left", "Last one", "Low stock")
 
-    /**
-     * Stock pattern applied across a product's stores. Guarantees at least three
-     * buyable listings while still showing a low-stock and a sold-out case.
-     */
     private val stockPlan = listOf(
         Stock.IN, Stock.IN, Stock.IN, Stock.LOW, Stock.IN, Stock.OUT, Stock.IN, Stock.IN
     )
 
-    /**
-     * The variant a shopper most often lands on: a mid-range size with the first
-     * listed colour and model. Every store carries this variant, so a comparison
-     * always has something to rank the moment a product is opened.
-     */
     fun heroFor(product: Product): Filters = Filters(
         model = product.models.first(),
         color = product.colors.first(),
@@ -94,7 +76,6 @@ object OfferGenerator {
             )
         }
 
-        // Every store carries the hero variant, so the default comparison is never empty.
         product.stores.forEachIndexed { i, store ->
             val factor = 0.70 + rng.next() * 0.40
             add(
@@ -108,7 +89,6 @@ object OfferGenerator {
             )
         }
 
-        // Some stores also list a different size, colour or model.
         product.stores.forEachIndexed { i, store ->
             if (rng.next() > 0.58) return@forEachIndexed
             val size = rng.pick(product.sizes)

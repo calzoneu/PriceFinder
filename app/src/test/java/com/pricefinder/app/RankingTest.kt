@@ -10,11 +10,6 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The rules the whole app rests on: the winner is the cheapest offer you can
- * actually buy that matches every filter. These run on the JVM — no device needed.
- * Run them with:  ./gradlew test
- */
 class RankingTest {
 
     @Test
@@ -46,7 +41,7 @@ class RankingTest {
     @Test
     fun `sold out listings can never win`() {
         for (product in PriceRepository.products) {
-            // Deliberately relax the stock filter so sold-out offers are in scope.
+
             val ranking = PriceRepository.rank(product, Filters(), inStockOnly = false)
             assertTrue(
                 "${product.name} ranked a sold-out listing",

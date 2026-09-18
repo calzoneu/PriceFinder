@@ -1,14 +1,18 @@
 [
     {
-        "merged": "com.pricefinder.app-debug-47:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.pricefinder.app-main-49:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-debug-49:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-main-51:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.pricefinder.app-debug-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.pricefinder.app-main-49:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.pricefinder.app-debug-49:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.pricefinder.app-main-51:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.pricefinder.app-debug-47:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.pricefinder.app-main-49:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-debug-49:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-main-51:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-debug-49:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Pc\\.gradle\\daemon\\8.11.1\\com.pricefinder.app-main-51:\\mipmap-anydpi-v26\\ic_launcher.xml"
     }
 ]

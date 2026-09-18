@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.pricefinder.app-mergeDebugResources-45:/values-v30/values-v30.xml",
+            "outputFile": "com.pricefinder.app-mergeDebugResources-47:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Pc\\.gradle\\caches\\8.11.1\\transforms\\3cb6c970d83c3d97114f9a9057ef97c4\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "source": "C:\\Users\\Pc\\.gradle\\caches\\8.11.1\\transforms\\77a1198fa0e797c9cc47ac384ccc618f\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

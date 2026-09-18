@@ -4,7 +4,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- price tag -->
+
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M56.5,30 L76,30 A2,2 0 0 1 78,32 L78,51.5 A4,4 0 0 1 76.8,54.3 L52.3,78.8 A4,4 0 0 1 46.6,78.8 L29.2,61.4 A4,4 0 0 1 29.2,55.7 L53.7,31.2 A4,4 0 0 1 56.5,30 Z" />

@@ -13,15 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.pricefinder.app.model.Category
 
-/**
- * Price Finder's own palette.
- *
- * Material 3's scheme covers the framework widgets; this holds the roles the app
- * actually designs against — deep teal accent, and semantic green / amber / red for
- * "best price", "low stock" and "sold out" respectively. Semantic colour is kept
- * separate from the accent on purpose, so a discount never reads as a warning.
- */
 @Immutable
 data class PriceFinderColors(
     val paper: Color,
@@ -46,7 +39,7 @@ data class PriceFinderColors(
 )
 
 private val LightColors = PriceFinderColors(
-    paper = Color(0xFFEBEAF0),
+    paper = Color(0xFFF7F6FB),
     surface = Color(0xFFFFFFFF),
     surface2 = Color(0xFFF5F4F9),
     surface3 = Color(0xFFEDECF3),
@@ -55,8 +48,8 @@ private val LightColors = PriceFinderColors(
     ink3 = Color(0xFF7E8190),
     line = Color(0xFFE1E0E9),
     line2 = Color(0xFFD3D2DE),
-    accent = Color(0xFF0D5058),
-    accentSoft = Color(0xFFDFEDEE),
+    accent = Color(0xFF191A21),
+    accentSoft = Color(0xFFEDECF3),
     onAccent = Color(0xFFFFFFFF),
     good = Color(0xFF166B45),
     goodSoft = Color(0xFFDDF0E6),
@@ -77,9 +70,9 @@ private val DarkColors = PriceFinderColors(
     ink3 = Color(0xFF828699),
     line = Color(0xFF2B2D39),
     line2 = Color(0xFF373A48),
-    accent = Color(0xFF5FD4C6),
-    accentSoft = Color(0xFF15333A),
-    onAccent = Color(0xFF06282C),
+    accent = Color(0xFFF1F1F6),
+    accentSoft = Color(0xFF2B2D39),
+    onAccent = Color(0xFF191A21),
     good = Color(0xFF54D493),
     goodSoft = Color(0xFF12301F),
     goodLine = Color(0xFF255F41),
@@ -89,12 +82,55 @@ private val DarkColors = PriceFinderColors(
     criticalSoft = Color(0xFF3A1E1B)
 )
 
-val LocalPriceFinderColors = staticCompositionLocalOf { LightColors }
+@Immutable
+data class CategoryHue(val container: Color, val content: Color, val onContainer: Color)
 
-/** Shorthand: `PF.colors.accent` inside any composable. */
+private enum class Ramp(val light: CategoryHue, val dark: CategoryHue) {
+    BLUE(
+        CategoryHue(Color(0xFFE6F1FB), Color(0xFF185FA5), Color(0xFF0C447C)),
+        CategoryHue(Color(0xFF0E2D4D), Color(0xFF85B7EB), Color(0xFFB5D4F4))
+    ),
+    TEAL(
+        CategoryHue(Color(0xFFE1F5EE), Color(0xFF0F6E56), Color(0xFF085041)),
+        CategoryHue(Color(0xFF0B3A31), Color(0xFF5DCAA5), Color(0xFF9FE1CB))
+    ),
+    PURPLE(
+        CategoryHue(Color(0xFFEEEDFE), Color(0xFF534AB7), Color(0xFF3C3489)),
+        CategoryHue(Color(0xFF2A2560), Color(0xFFAFA9EC), Color(0xFFCECBF6))
+    ),
+    CORAL(
+        CategoryHue(Color(0xFFFAECE7), Color(0xFF993C1D), Color(0xFF712B13)),
+        CategoryHue(Color(0xFF4A2112), Color(0xFFF0997B), Color(0xFFF5C4B3))
+    ),
+    PINK(
+        CategoryHue(Color(0xFFFBEAF0), Color(0xFF993556), Color(0xFF72243E)),
+        CategoryHue(Color(0xFF4B1A2E), Color(0xFFED93B1), Color(0xFFF4C0D1))
+    ),
+    AMBER(
+        CategoryHue(Color(0xFFFAEEDA), Color(0xFF854F0B), Color(0xFF633806)),
+        CategoryHue(Color(0xFF442A08), Color(0xFFEF9F27), Color(0xFFFAC775))
+    )
+}
+
+private fun Category.ramp(): Ramp = when (this) {
+    Category.SNEAKERS, Category.JEANS, Category.ACCESSORIES -> Ramp.BLUE
+    Category.OUTERWEAR, Category.SPORTSWEAR -> Ramp.TEAL
+    Category.TOPS, Category.WATCHES -> Ramp.PURPLE
+    Category.KNITWEAR, Category.HATS -> Ramp.CORAL
+    Category.DRESSES, Category.JEWELLERY -> Ramp.PINK
+    Category.BOOTS, Category.BAGS, Category.CHAINS -> Ramp.AMBER
+}
+
+val LocalPriceFinderColors = staticCompositionLocalOf { LightColors }
+private val LocalDarkTheme = staticCompositionLocalOf { false }
+
 object PF {
     val colors: PriceFinderColors
         @Composable get() = LocalPriceFinderColors.current
+
+    @Composable
+    fun hue(category: Category): CategoryHue =
+        category.ramp().let { if (LocalDarkTheme.current) it.dark else it.light }
 }
 
 @Composable
@@ -108,7 +144,7 @@ fun PriceFinderTheme(
         darkColorScheme(
             primary = palette.accent,
             onPrimary = palette.onAccent,
-            background = palette.surface,
+            background = palette.paper,
             onBackground = palette.ink,
             surface = palette.surface,
             onSurface = palette.ink,
@@ -121,7 +157,7 @@ fun PriceFinderTheme(
         lightColorScheme(
             primary = palette.accent,
             onPrimary = palette.onAccent,
-            background = palette.surface,
+            background = palette.paper,
             onBackground = palette.ink,
             surface = palette.surface,
             onSurface = palette.ink,
@@ -140,7 +176,10 @@ fun PriceFinderTheme(
         }
     }
 
-    androidx.compose.runtime.CompositionLocalProvider(LocalPriceFinderColors provides palette) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalPriceFinderColors provides palette,
+        LocalDarkTheme provides darkTheme
+    ) {
         MaterialTheme(
             colorScheme = scheme,
             typography = PriceFinderTypography,

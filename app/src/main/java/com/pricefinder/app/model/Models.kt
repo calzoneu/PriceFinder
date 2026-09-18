@@ -1,35 +1,31 @@
 package com.pricefinder.app.model
 
-/** Availability of a single listing. Only IN and LOW can win a comparison. */
 enum class Stock { IN, LOW, OUT }
 
-/** A shop we compare against. */
 data class Store(
     val name: String,
-    /** Brand colour used for the round store badge, as 0xAARRGGBB. */
+
     val badge: Long,
     val shipping: String
 )
 
-/** Product groupings used by the browse screen. */
 enum class Category(val label: String, val icon: String) {
     SNEAKERS("Sneakers", "👟"),
     BOOTS("Boots & Sandals", "🥾"),
     OUTERWEAR("Outerwear", "🧥"),
     KNITWEAR("Knitwear & Hoodies", "🧶"),
-    JEANS_TOPS("Jeans & Tops", "👖"),
+    TOPS("T-shirts & Tops", "👕"),
+    JEANS("Jeans & Trousers", "👖"),
+    SPORTSWEAR("Sportswear", "🎽"),
     DRESSES("Dresses", "👗"),
     BAGS("Bags", "👜"),
+    HATS("Caps & Hats", "🧢"),
     ACCESSORIES("Accessories", "🕶️"),
+    CHAINS("Chains & Pendants", "⛓️"),
     JEWELLERY("Jewellery", "💍"),
     WATCHES("Watches", "⌚")
 }
 
-/**
- * One listing of one product variant at one store.
- *
- * [was] is the retailer's reference price and is null when the item is not discounted.
- */
 data class Offer(
     val store: String,
     val price: Double,
@@ -48,29 +44,30 @@ data class Offer(
     val isBuyable: Boolean get() = stock != Stock.OUT
 }
 
-/**
- * A product we can compare. [sizes], [colors] and [models] are the declared vocabulary;
- * the filter sheet only ever offers values that at least one real offer uses.
- */
+data class ProductImage(val url: String, val credit: String, val source: String)
+
 data class Product(
     val id: String,
     val name: String,
     val brand: String,
     val category: Category,
+
     val emoji: String,
-    /** Soft tile colour behind the product emoji, as 0xAARRGGBB. */
-    val tint: Long,
     val msrp: Double,
     val models: List<String>,
     val colors: List<String>,
     val sizes: List<String>,
     val stores: List<String>,
-    val offers: List<Offer> = emptyList()
+    val offers: List<Offer> = emptyList(),
+    val image: ProductImage? = null
 ) {
     val isOneSize: Boolean get() = sizes.size == 1 && sizes.first() == "One size"
 }
 
-/** The shopper's variant choice. A null field means "any". */
+data class Deal(val product: Product, val offer: Offer) {
+    val percent: Int get() = offer.discountPercent
+}
+
 data class Filters(
     val model: String? = null,
     val color: String? = null,
@@ -84,19 +81,12 @@ data class Filters(
     val activeCount: Int get() = listOfNotNull(model, color, size).size
 }
 
-/** The values the filter sheet should offer for a given product. */
 data class Facets(
     val models: List<String>,
     val colors: List<String>,
     val sizes: List<String>
 )
 
-/**
- * The outcome of a comparison.
- *
- * [live] is sorted low to high and only contains offers you can actually buy;
- * [unavailable] is shown separately and can never produce a winner.
- */
 data class Ranking(
     val live: List<Offer>,
     val unavailable: List<Offer>
@@ -104,7 +94,6 @@ data class Ranking(
     val best: Offer? get() = live.firstOrNull()
     val highest: Offer? get() = live.lastOrNull()
 
-    /** What the shopper avoids paying by taking the winner over the priciest match. */
     val saving: Double
         get() {
             val b = best ?: return 0.0

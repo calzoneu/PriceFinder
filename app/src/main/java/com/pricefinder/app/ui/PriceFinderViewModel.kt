@@ -7,28 +7,33 @@ import androidx.lifecycle.ViewModel
 import com.pricefinder.app.data.Catalog
 import com.pricefinder.app.data.PriceRepository
 import com.pricefinder.app.model.Category
+import com.pricefinder.app.model.Deal
 import com.pricefinder.app.model.Facets
 import com.pricefinder.app.model.Filters
 import com.pricefinder.app.model.Product
 import com.pricefinder.app.model.Ranking
 
-enum class Screen { Search, Results, Detail }
+enum class Tab { Home, Browse, Deals }
+
+enum class Screen { Tabs, Product, Breakdown }
 
 data class UiState(
-    val screen: Screen = Screen.Results,
+    val tab: Tab = Tab.Home,
+    val screen: Screen = Screen.Tabs,
     val productId: String = "am90",
     val filters: Filters = Filters(),
     val inStockOnly: Boolean = true,
     val query: String = "",
     val category: Category? = null,
-    val brand: String? = null
+    val brand: String? = null,
+    val dealsCategory: Category? = null,
+
+    val focusSearch: Boolean = false
 )
 
 class PriceFinderViewModel : ViewModel() {
 
-    var state by mutableStateOf(
-        UiState(filters = Catalog.heroFilters(PriceRepository.product("am90")))
-    )
+    var state by mutableStateOf(UiState())
         private set
 
     val product: Product get() = PriceRepository.product(state.productId)
@@ -36,33 +41,64 @@ class PriceFinderViewModel : ViewModel() {
     val ranking: Ranking
         get() = PriceRepository.rank(product, state.filters, state.inStockOnly)
 
+    val soldOutCount: Int
+        get() = PriceRepository.rank(product, state.filters, inStockOnly = false).unavailable.size
+
     val facets: Facets get() = PriceRepository.facets(product)
 
     val visibleProducts: List<Product>
         get() = PriceRepository.search(state.query, state.category, state.brand)
 
-    // ---- navigation ----
+    val deals: List<Deal> get() = PriceRepository.deals(state.dealsCategory)
+
+    fun selectTab(tab: Tab) {
+        state = state.copy(tab = tab, screen = Screen.Tabs, focusSearch = false)
+    }
 
     fun openProduct(id: String) {
         val p = PriceRepository.product(id)
         state = state.copy(
-            screen = Screen.Results,
+            screen = Screen.Product,
             productId = id,
-            filters = Catalog.heroFilters(p)
+            filters = Catalog.heroFilters(p),
+            inStockOnly = true
         )
     }
 
-    fun goTo(screen: Screen) {
-        state = state.copy(screen = screen)
+    fun openBreakdown() {
+        state = state.copy(screen = Screen.Breakdown)
     }
 
-    // ---- browsing ----
+    fun openBrowse(category: Category? = null, focusSearch: Boolean = false) {
+        state = state.copy(
+            tab = Tab.Browse,
+            screen = Screen.Tabs,
+            category = category,
+            brand = null,
+            query = if (category != null) "" else state.query,
+            focusSearch = focusSearch
+        )
+    }
+
+    fun searchFocused() {
+        state = state.copy(focusSearch = false)
+    }
+
+    fun back(): Boolean {
+        state = when {
+            state.screen == Screen.Breakdown -> state.copy(screen = Screen.Product)
+            state.screen == Screen.Product -> state.copy(screen = Screen.Tabs)
+            state.tab != Tab.Home -> state.copy(tab = Tab.Home)
+            else -> return false
+        }
+        return true
+    }
 
     fun setQuery(query: String) {
         state = if (query.isBlank()) {
             state.copy(query = query)
         } else {
-            // Typing is a fresh intent: drop the category and brand chips.
+
             state.copy(query = query, category = null, brand = null)
         }
     }
@@ -82,13 +118,27 @@ class PriceFinderViewModel : ViewModel() {
         state = state.copy(query = "", category = null, brand = null)
     }
 
-    // ---- filtering ----
+    fun selectDealsCategory(category: Category?) {
+        state = state.copy(dealsCategory = category)
+    }
 
-    fun applyFilters(filters: Filters, inStockOnly: Boolean) {
-        state = state.copy(filters = filters, inStockOnly = inStockOnly, screen = Screen.Results)
+    fun setModel(model: String?) {
+        state = state.copy(filters = state.filters.copy(model = model))
+    }
+
+    fun setSize(size: String?) {
+        state = state.copy(filters = state.filters.copy(size = size))
+    }
+
+    fun setColor(color: String?) {
+        state = state.copy(filters = state.filters.copy(color = color))
     }
 
     fun clearFilters() {
         state = state.copy(filters = Filters())
+    }
+
+    fun toggleSoldOut() {
+        state = state.copy(inStockOnly = !state.inStockOnly)
     }
 }

@@ -7,15 +7,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
-/**
- * Four sizes, two weights — the type scale the screens stay on.
- *
- * Prices use [MonoLarge] / [MonoMedium]: figures that get compared column-to-column
- * read far better in a monospaced face, and it costs nothing to ship since it maps
- * to the platform's mono font. To use a custom face (the web prototype pairs
- * Bricolage Grotesque with IBM Plex Mono), drop the .ttf files in
- * app/src/main/res/font/ and swap the FontFamily values here.
- */
 private val Sans = FontFamily.SansSerif
 private val Mono = FontFamily.Monospace
 
@@ -74,7 +65,6 @@ val PriceFinderTypography = Typography(
     )
 )
 
-/** Section eyebrows: uppercase, letterspaced, quiet. */
 val EyebrowStyle = PriceFinderTypography.labelSmall
 
 val MonoLarge = TextStyle(
