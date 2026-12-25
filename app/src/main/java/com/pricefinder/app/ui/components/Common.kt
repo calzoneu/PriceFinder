@@ -1,37 +1,16 @@
 package com.pricefinder.app.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.pricefinder.app.model.Product
-import com.pricefinder.app.ui.theme.PF
 import java.util.Locale
 
 fun money(value: Double): String = "€" + String.format(Locale.GERMANY, "%,.2f", value)
-
-@Composable
-fun DiscountPill(percent: Int, small: Boolean = false) {
-    if (percent <= 0) return
-    val colors = PF.colors
-    Text(
-        text = "−$percent%",
-        color = colors.critical,
-        fontSize = if (small) 10.5.sp else 12.sp,
-        fontWeight = FontWeight.Bold,
-        modifier = Modifier
-            .background(colors.criticalSoft, RoundedCornerShape(999.dp))
-            .padding(horizontal = if (small) 7.dp else 9.dp, vertical = if (small) 2.dp else 3.dp)
-    )
-}
 
 @Composable
 fun ProductPhoto(

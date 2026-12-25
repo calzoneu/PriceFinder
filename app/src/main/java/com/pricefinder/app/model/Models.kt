@@ -9,21 +9,21 @@ data class Store(
     val shipping: String
 )
 
-enum class Category(val label: String, val icon: String) {
-    SNEAKERS("Sneakers", "👟"),
-    BOOTS("Boots & Sandals", "🥾"),
-    OUTERWEAR("Outerwear", "🧥"),
-    KNITWEAR("Knitwear & Hoodies", "🧶"),
-    TOPS("T-shirts & Tops", "👕"),
-    JEANS("Jeans & Trousers", "👖"),
-    SPORTSWEAR("Sportswear", "🎽"),
-    DRESSES("Dresses", "👗"),
-    BAGS("Bags", "👜"),
-    HATS("Caps & Hats", "🧢"),
-    ACCESSORIES("Accessories", "🕶️"),
-    CHAINS("Chains & Pendants", "⛓️"),
-    JEWELLERY("Jewellery", "💍"),
-    WATCHES("Watches", "⌚")
+enum class Category(val label: String) {
+    SNEAKERS("Sneakers"),
+    BOOTS("Boots & Sandals"),
+    OUTERWEAR("Outerwear"),
+    KNITWEAR("Knitwear & Hoodies"),
+    TOPS("T-shirts & Tops"),
+    JEANS("Jeans & Trousers"),
+    SPORTSWEAR("Sportswear"),
+    DRESSES("Dresses"),
+    BAGS("Bags"),
+    HATS("Caps & Hats"),
+    ACCESSORIES("Accessories"),
+    CHAINS("Chains & Pendants"),
+    JEWELLERY("Jewellery"),
+    WATCHES("Watches")
 }
 
 data class Offer(
@@ -52,7 +52,6 @@ data class Product(
     val brand: String,
     val category: Category,
 
-    val emoji: String,
     val msrp: Double,
     val models: List<String>,
     val colors: List<String>,

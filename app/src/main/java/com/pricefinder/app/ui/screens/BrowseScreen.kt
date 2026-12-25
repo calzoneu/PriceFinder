@@ -1,7 +1,8 @@
 package com.pricefinder.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -91,8 +92,8 @@ fun BrowseScreen(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        contentPadding = PaddingValues(horizontal = PF.gutter, vertical = 20.dp),
+        verticalArrangement = Arrangement.Top
     ) {
         item(key = "search") {
             SearchField(query, focusSearch, onSearchFocused, onQueryChange)
@@ -104,7 +105,7 @@ fun BrowseScreen(
                 modifier = Modifier.padding(vertical = 4.dp)
             ) {
                 FilterPickerButton(
-                    label = category?.let { "Category: ${it.label}" } ?: "All categories",
+                    label = category?.label ?: "All categories",
                     active = category != null,
                     onClick = {
                         focusManager.clearFocus()
@@ -123,47 +124,31 @@ fun BrowseScreen(
         }
         if (category != null && sizes.isNotEmpty()) {
             item(key = "sizes-${category.name}") {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = if (size == null) "Size" else "Size · $size",
-                        color = PF.colors.ink,
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        item { SizeOption("Any size", size == null) { onSize(null) } }
-                        items(sizes, key = { it }) { option ->
-                            SizeOption(option, size == option) { onSize(option) }
-                        }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    item { SizeOption("Any size", size == null) { onSize(null) } }
+                    items(sizes, key = { it }) { option ->
+                        SizeOption(option, size == option) { onSize(option) }
                     }
                 }
             }
         }
         item(key = "summary") {
-            Column {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = resultCount(results.size, "result"),
-                        color = PF.colors.ink,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
-                    )
-                    if (filtered && results.isNotEmpty()) {
-                        TextButton(onClick = onReset, modifier = Modifier.heightIn(min = PF.tap)) {
-                            Text("Clear filters", color = PF.colors.accent)
-                        }
+            Row(
+                modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = resultCount(results.size, "result") + " · Demo prices",
+                    color = PF.colors.ink,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
+                )
+                if (filtered && results.isNotEmpty()) {
+                    TextButton(onClick = onReset, modifier = Modifier.heightIn(min = PF.tap)) {
+                        Text("Clear filters", color = PF.colors.accent)
                     }
-                }
-                if (results.isNotEmpty()) {
-                    Text(
-                        text = if (size == null) "Demo prices and stock" else "Demo prices and stock · Lowest price first",
-                        color = PF.colors.ink2,
-                        style = MaterialTheme.typography.bodySmall
-                    )
                 }
             }
         }
@@ -231,7 +216,7 @@ private fun SearchField(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        label = { Text("Search products") },
+        placeholder = { Text("Search products") },
         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
         trailingIcon = if (query.isNotEmpty()) {
             {
@@ -246,7 +231,9 @@ private fun SearchField(
         shape = PF.shape,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = colors.accent,
-            unfocusedBorderColor = colors.line2
+            unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+            unfocusedContainerColor = colors.surface2,
+            focusedContainerColor = colors.surface2
         ),
         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
     )
@@ -255,16 +242,12 @@ private fun SearchField(
 @Composable
 internal fun FilterPickerButton(label: String, active: Boolean, onClick: () -> Unit) {
     val colors = PF.colors
-    val shape = PF.shape
     Row(
         modifier = Modifier
             .heightIn(min = PF.tap)
-            .clip(shape)
-            .background(if (active) colors.accentSoft else colors.surface)
-            .border(1.dp, if (active) colors.accent else colors.line, shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(end = 10.dp, top = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -284,29 +267,22 @@ internal fun FilterPickerButton(label: String, active: Boolean, onClick: () -> U
 @Composable
 private fun SizeOption(label: String, selected: Boolean, onClick: () -> Unit) {
     val colors = PF.colors
-    val shape = PF.shape
     Row(
         modifier = Modifier
             .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-            .clip(shape)
-            .background(if (selected) colors.accent else colors.surface)
-            .border(1.dp, if (selected) colors.accent else colors.line, shape)
+            .drawBehind {
+                val line = 2.dp.toPx()
+                if (selected) drawLine(colors.accent, Offset(0f, size.height - line),
+                    Offset(size.width, size.height - line), line)
+            }
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (selected) {
-            Icon(
-                Icons.Outlined.Check,
-                contentDescription = null,
-                tint = colors.onAccent,
-                modifier = Modifier.size(16.dp)
-            )
-        }
         Text(
             text = label,
-            color = if (selected) colors.onAccent else colors.ink,
+            color = if (selected) colors.accent else colors.ink,
             style = MaterialTheme.typography.labelLarge
         )
     }
@@ -384,8 +360,8 @@ private fun FilterChoice(label: String, selected: Boolean, onClick: () -> Unit) 
             .clip(PF.shape)
             .background(if (selected) colors.accentSoft else colors.surface)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(end = 10.dp, top = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

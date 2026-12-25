@@ -89,8 +89,7 @@ val LocalPriceFinderColors = staticCompositionLocalOf { LightColors }
 object PF {
     val gutter = 20.dp
     val gap = 12.dp
-    val shape = RoundedCornerShape(12.dp)
-    val chip = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(4.dp)
     val tap = 48.dp
     const val fadeMillis = 140
     val colors: PriceFinderColors
@@ -140,7 +139,7 @@ fun PriceFinderTheme(
         MaterialTheme(
             colorScheme = scheme,
             typography = PriceFinderTypography,
-            shapes = Shapes(small = PF.chip, medium = PF.shape),
+            shapes = Shapes(extraSmall = PF.shape, small = PF.shape, medium = PF.shape, large = PF.shape, extraLarge = PF.shape),
             content = content
         )
     }

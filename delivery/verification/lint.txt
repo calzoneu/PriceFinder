@@ -1,10 +1,10 @@
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
 agp = "8.7.3"
       ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
 agp = "8.7.3"
       ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
 agp = "8.7.3"
       ~~~~~~~
 
@@ -15,49 +15,49 @@ agp = "8.7.3"
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
 coreKtx = "1.13.1"
           ~~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
 coreKtx = "1.13.1"
           ~~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.20.0 [GradleDependency]
 coreKtx = "1.13.1"
           ~~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
 activityCompose = "1.9.3"
                   ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
 activityCompose = "1.9.3"
                   ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
 activityCompose = "1.9.3"
                   ~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
 composeBom = "2024.10.01"
              ~~~~~~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
 composeBom = "2024.10.01"
              ~~~~~~~~~~~~
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\gradle\libs.versions.toml:7: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
 composeBom = "2024.10.01"
              ~~~~~~~~~~~~
 
@@ -68,7 +68,7 @@ composeBom = "2024.10.01"
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-check\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+C:\Users\Pc\AppData\Local\Temp\pf-build-PriceFinder-min\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
 
    Explanation for issues of type "ObsoleteSdkInt":
    This check flags version checks that are not necessary, because the

@@ -1,7 +1,8 @@
 package com.pricefinder.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -61,11 +61,11 @@ fun DealsScreen(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        contentPadding = PaddingValues(horizontal = PF.gutter, vertical = 24.dp),
+        verticalArrangement = Arrangement.Top
     ) {
         item(key = "heading") {
-            CatalogHeading("Deals", "Biggest markdowns in the demo catalog")
+            CatalogHeading("Deals", "Demo prices · Largest discounts first")
         }
         item(key = "category") {
             FilterPickerButton(
@@ -135,77 +135,46 @@ internal fun CatalogOfferRow(
     onRemove: (() -> Unit)? = null
 ) {
     val colors = PF.colors
-    val shape = PF.shape
-    val (stockLabel, stockColor) = when (deal.offer.stock) {
-        Stock.IN -> "In stock" to colors.good
-        Stock.LOW -> "Low stock" to colors.warn
-        Stock.OUT -> "Sold out" to colors.critical
+    val largeType = LocalDensity.current.fontScale > 1.25f
+    val offer = deal.offer
+    val description = when {
+        showDiscount -> offer.store
+        fromPrice || deal.product.isOneSize -> offer.color
+        else -> "${offer.color} · ${offer.size}"
     }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.line, shape),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    val secondary = when {
+        showDiscount -> "−${deal.percent}%"
+        offer.stock == Stock.LOW -> "Low stock"
+        else -> null
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Row(
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = 72.dp)
+            Modifier.weight(1f)
                 .clickable(role = Role.Button, onClickLabel = "Compare offers", onClick = onOpen)
-                .padding(start = 8.dp, end = if (onRemove == null) 12.dp else 0.dp, top = 8.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(vertical = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             ProductPhoto(
-                product = deal.product,
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(shape)
-                    .background(colors.surface2)
-                    .clearAndSetSemantics {}
+                deal.product, Modifier.size(58.dp).background(colors.surface2).clearAndSetSemantics {}
             )
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    deal.product.name,
-                    color = colors.ink,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    if (showDiscount) deal.product.category.label else
-                        listOfNotNull(deal.offer.color, deal.offer.size.takeUnless { fromPrice || deal.product.isOneSize })
-                            .joinToString(" · "),
-                    color = colors.ink2,
-                    style = MaterialTheme.typography.bodySmall
-                )
-                if (showDiscount) {
-                    Text(deal.offer.store, color = colors.ink2, style = MaterialTheme.typography.bodySmall)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(deal.product.name, color = colors.ink,
+                    style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                Text(description, color = colors.ink3, style = MaterialTheme.typography.bodySmall)
+                if (largeType) {
+                    Text(money(offer.price), color = colors.ink, style = MaterialTheme.typography.titleMedium)
+                    if (secondary != null) Text(secondary, color = colors.ink2, style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                if (fromPrice) {
-                    Text("From", color = colors.ink2, style = MaterialTheme.typography.labelSmall)
-                }
-                Text(
-                    money(deal.offer.price),
-                    color = colors.accent,
-                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                    fontWeight = FontWeight.Bold
-                )
-                Text(stockLabel, color = stockColor, style = MaterialTheme.typography.bodySmall)
-                if (showDiscount && deal.percent > 0) {
-                    Text(
-                        "−${deal.percent}%",
-                        color = colors.critical,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
+            if (!largeType) {
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(money(offer.price), color = colors.ink,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
+                    if (secondary != null) {
+                        Text(secondary, color = if (showDiscount) colors.accent else colors.warn,
+                            style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }
@@ -219,6 +188,7 @@ internal fun CatalogOfferRow(
             }
         }
     }
+    HorizontalDivider(color = colors.line)
 }
 
 @Composable
@@ -233,9 +203,7 @@ internal fun CatalogEmptyState(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, colors.line, shape)
-            .background(colors.surface, shape)
-            .padding(16.dp),
+            .padding(vertical = 36.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(

@@ -22,8 +22,8 @@ fun SavedScreen(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.Top
     ) {
         item(key = "heading") {
             CatalogHeading("Saved", "Demo prices and stock")

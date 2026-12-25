@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pricefinder.app.CatalogTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-25T19:07:17" hostname="DESKTOP-N9NKI8J" time="0.096">
+<testsuite name="com.pricefinder.app.CatalogTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-25T19:20:20" hostname="DESKTOP-N9NKI8J" time="0.098">
   <properties/>
-  <testcase name="every category has products" classname="com.pricefinder.app.CatalogTest" time="0.051"/>
-  <testcase name="every store a product lists is a known retailer" classname="com.pricefinder.app.CatalogTest" time="0.005"/>
-  <testcase name="product ids are unique" classname="com.pricefinder.app.CatalogTest" time="0.0"/>
-  <testcase name="deals are real markdowns, biggest first" classname="com.pricefinder.app.CatalogTest" time="0.024"/>
-  <testcase name="every photo belongs to a real product and is credited" classname="com.pricefinder.app.CatalogTest" time="0.004"/>
+  <testcase name="every category has products" classname="com.pricefinder.app.CatalogTest" time="0.049"/>
+  <testcase name="every store a product lists is a known retailer" classname="com.pricefinder.app.CatalogTest" time="0.006"/>
+  <testcase name="product ids are unique" classname="com.pricefinder.app.CatalogTest" time="0.001"/>
+  <testcase name="deals are real markdowns, biggest first" classname="com.pricefinder.app.CatalogTest" time="0.027"/>
+  <testcase name="every photo belongs to a real product and is credited" classname="com.pricefinder.app.CatalogTest" time="0.003"/>
   <testcase name="no product lists the same store twice" classname="com.pricefinder.app.CatalogTest" time="0.0"/>
-  <testcase name="every product is compared across plenty of stores" classname="com.pricefinder.app.CatalogTest" time="0.004"/>
-  <testcase name="search matches every word in any order" classname="com.pricefinder.app.CatalogTest" time="0.005"/>
+  <testcase name="every product is compared across plenty of stores" classname="com.pricefinder.app.CatalogTest" time="0.006"/>
+  <testcase name="search matches every word in any order" classname="com.pricefinder.app.CatalogTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

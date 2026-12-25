@@ -35,7 +35,7 @@ Command line:
 
 ## Shopping flow
 
-- **Home** offers quick search, featured categories and the three largest sample discounts.
+- **Home** offers quick search, featured categories and the two largest sample discounts.
 - **Browse** combines search, category, brand and size. Choose a category to see its sizes. Pick a size to rank matching in-stock offers by price. Any size clears the preference for that category.
 - **Deals** shows discounted available offers, largest percentage first.
 - **Saved** keeps bookmarked products on this device. Removing a bookmark offers Undo. Saved tracks the product, so its starting price covers all variants.

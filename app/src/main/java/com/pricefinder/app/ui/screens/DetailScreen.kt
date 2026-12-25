@@ -1,6 +1,5 @@
 package com.pricefinder.app.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,7 +43,7 @@ fun DetailScreen(
         LazyColumn(
             modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(0.dp)
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -60,42 +58,20 @@ fun DetailScreen(
             }
             if (best != null && highest != null) {
                 item { PriceRange(best, highest, ranking.saving) }
-                item {
-                    OfferSection(
-                        "Available offers",
-                        "${ranking.live.size} ${if (ranking.live.size == 1) "offer" else "offers"} · Lowest price first"
-                    )
-                }
+                item { OfferSection("Available offers", Modifier.padding(top = 24.dp, bottom = 8.dp)) }
                 items(ranking.live) { offer ->
                     ComparedOffer(offer, best.price, isLowest = offer.price == best.price) { onVisitStore(offer) }
                 }
             } else {
                 item {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = OfferShape,
-                        color = colors.surface,
-                        border = BorderStroke(1.dp, colors.line)
-                    ) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OfferSection("No in-stock offers")
-                            Text(
-                                "Go back to change your options.",
-                                color = colors.ink2,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            OfferOutlineButton("Back to options", onBack)
-                        }
+                    Column(Modifier.padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        OfferSection("No in-stock offers")
+                        OfferTextAction("Back to options", onBack)
                     }
                 }
             }
             if (ranking.unavailable.isNotEmpty()) {
-                item {
-                    OfferSection(
-                        "Sold out",
-                        "${ranking.unavailable.size} ${if (ranking.unavailable.size == 1) "offer" else "offers"}"
-                    )
-                }
+                item { OfferSection("Sold out", Modifier.padding(top = 24.dp, bottom = 8.dp)) }
                 items(ranking.unavailable) { offer ->
                     ComparedOffer(offer, referencePrice = null) { onVisitStore(offer) }
                 }
@@ -108,26 +84,19 @@ fun DetailScreen(
 @Composable
 private fun PriceRange(best: Offer, highest: Offer, saving: Double) {
     val colors = PF.colors
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = colors.accentSoft,
-        shape = OfferShape,
-        border = BorderStroke(1.dp, colors.line2)
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Lowest available price", color = colors.accent, style = MaterialTheme.typography.titleSmall)
-                Text(money(best.price), color = colors.ink, style = MaterialTheme.typography.headlineLarge)
-                Text(best.store, color = colors.ink2, style = MaterialTheme.typography.bodyMedium)
-            }
-            if (saving > 0.005) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    PriceStat("Highest available price", money(highest.price))
-                    PriceStat("Price difference", money(saving))
-                }
+    Column(Modifier.fillMaxWidth().padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Lowest available price", color = colors.ink2, style = MaterialTheme.typography.titleSmall)
+            Text(money(best.price), color = colors.ink, style = MaterialTheme.typography.headlineLarge)
+            Text(best.store, color = colors.ink2, style = MaterialTheme.typography.bodyMedium)
+        }
+        if (saving > 0.005) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                PriceStat("Highest available price", money(highest.price))
+                PriceStat("Price difference", money(saving))
             }
         }
     }

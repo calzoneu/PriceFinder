@@ -16,6 +16,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -88,7 +91,12 @@ fun PriceFinderApp(viewModel: PriceFinderViewModel = viewModel()) {
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (state.screen == Screen.Tabs) {
-                NavigationBar(containerColor = colors.surface, tonalElevation = 0.dp) {
+                NavigationBar(
+                    containerColor = colors.paper, tonalElevation = 0.dp,
+                    modifier = Modifier.drawBehind {
+                        drawLine(colors.line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx())
+                    }
+                ) {
                     tabItems.forEach { item ->
                         val selected = state.tab == item.tab
                         NavigationBarItem(
@@ -107,7 +115,7 @@ fun PriceFinderApp(viewModel: PriceFinderViewModel = viewModel()) {
                             label = { Text(item.tab.name) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = colors.accent, selectedTextColor = colors.accent,
-                                indicatorColor = colors.accentSoft, unselectedIconColor = colors.ink3,
+                                indicatorColor = Color.Transparent, unselectedIconColor = colors.ink3,
                                 unselectedTextColor = colors.ink3
                             )
                         )

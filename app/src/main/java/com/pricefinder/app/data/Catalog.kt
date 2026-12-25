@@ -41,7 +41,7 @@ object Catalog {
 
         add(
             Product(
-                "am90", "Nike Air Max 90", "Nike", Category.SNEAKERS, "👟", 159.99,
+                "am90", "Nike Air Max 90", "Nike", Category.SNEAKERS, 159.99,
                 listOf("Air Max 90", "Air Max 90 SE"),
                 listOf("Black", "White", "Volt"),
                 SNEAKER_SIZES,
@@ -50,7 +50,7 @@ object Catalog {
         )
         add(
             Product(
-                "samba", "adidas Samba OG", "adidas", Category.SNEAKERS, "👟", 120.0,
+                "samba", "adidas Samba OG", "adidas", Category.SNEAKERS, 120.0,
                 listOf("Samba OG", "Samba OG W"),
                 listOf("Black", "White", "Cream"),
                 SNEAKER_SIZES,
@@ -59,7 +59,7 @@ object Catalog {
         )
         add(
             Product(
-                "nb550", "New Balance 550", "New Balance", Category.SNEAKERS, "👟", 130.0,
+                "nb550", "New Balance 550", "New Balance", Category.SNEAKERS, 130.0,
                 listOf("550", "550 Suede"),
                 listOf("White/Green", "White/Grey", "Black"),
                 SNEAKER_SIZES,
@@ -68,7 +68,7 @@ object Catalog {
         )
         add(
             Product(
-                "dunk", "Nike Dunk Low Retro", "Nike", Category.SNEAKERS, "👟", 119.99,
+                "dunk", "Nike Dunk Low Retro", "Nike", Category.SNEAKERS, 119.99,
                 listOf("Dunk Low Retro", "Dunk Low SE"),
                 listOf("Panda", "University Red", "Kentucky"),
                 SNEAKER_SIZES,
@@ -77,7 +77,7 @@ object Catalog {
         )
         add(
             Product(
-                "kayano", "ASICS Gel-Kayano 14", "ASICS", Category.SNEAKERS, "👟", 160.0,
+                "kayano", "ASICS Gel-Kayano 14", "ASICS", Category.SNEAKERS, 160.0,
                 listOf("Gel-Kayano 14", "Gel-Kayano 14 W"),
                 listOf("Cream/Black", "Silver/Blue", "Black"),
                 SNEAKER_SIZES,
@@ -86,7 +86,7 @@ object Catalog {
         )
         add(
             Product(
-                "xt6", "Salomon XT-6", "Salomon", Category.SNEAKERS, "👟", 200.0,
+                "xt6", "Salomon XT-6", "Salomon", Category.SNEAKERS, 200.0,
                 listOf("XT-6", "XT-6 Gore-Tex"),
                 listOf("Black", "Silver", "Vanilla"),
                 SNEAKER_SIZES,
@@ -95,7 +95,7 @@ object Catalog {
         )
         add(
             Product(
-                "veja", "Veja V-10", "Veja", Category.SNEAKERS, "👟", 150.0,
+                "veja", "Veja V-10", "Veja", Category.SNEAKERS, 150.0,
                 listOf("V-10", "V-10 Leather"),
                 listOf("White/Nautico", "All Black", "White/Rose"),
                 SNEAKER_SIZES,
@@ -104,7 +104,7 @@ object Catalog {
         )
         add(
             Product(
-                "chuck70", "Converse Chuck 70 High", "Converse", Category.SNEAKERS, "👟", 110.0,
+                "chuck70", "Converse Chuck 70 High", "Converse", Category.SNEAKERS, 110.0,
                 listOf("Chuck 70 Hi", "Chuck 70 Ox"),
                 listOf("Black", "Parchment", "Egret"),
                 SNEAKER_SIZES,
@@ -113,7 +113,7 @@ object Catalog {
         )
         add(
             Product(
-                "cloudm", "On Cloudmonster", "On", Category.SNEAKERS, "👟", 179.95,
+                "cloudm", "On Cloudmonster", "On", Category.SNEAKERS, 179.95,
                 listOf("Cloudmonster", "Cloudmonster 2"),
                 listOf("Black/Frost", "White/Cyan", "Eclipse"),
                 SNEAKER_SIZES,
@@ -122,7 +122,7 @@ object Catalog {
         )
         add(
             Product(
-                "speedcat", "Puma Speedcat OG", "Puma", Category.SNEAKERS, "👟", 110.0,
+                "speedcat", "Puma Speedcat OG", "Puma", Category.SNEAKERS, 110.0,
                 listOf("Speedcat OG", "Speedcat Ballet"),
                 listOf("Black", "Red", "White"),
                 SNEAKER_SIZES,
@@ -131,7 +131,7 @@ object Catalog {
         )
         add(
             Product(
-                "af1", "Nike Air Force 1 '07", "Nike", Category.SNEAKERS, "👟", 119.99,
+                "af1", "Nike Air Force 1 '07", "Nike", Category.SNEAKERS, 119.99,
                 listOf("Air Force 1 '07", "Air Force 1 '07 LV8"),
                 listOf("White", "Black", "White/Sail"),
                 SNEAKER_SIZES,
@@ -140,7 +140,7 @@ object Catalog {
         )
         add(
             Product(
-                "aj1mid", "Air Jordan 1 Mid", "Jordan", Category.SNEAKERS, "👟", 134.99,
+                "aj1mid", "Air Jordan 1 Mid", "Jordan", Category.SNEAKERS, 134.99,
                 listOf("Air Jordan 1 Mid", "Air Jordan 1 Mid SE"),
                 listOf("Black/White", "Gym Red", "Light Smoke Grey"),
                 SNEAKER_SIZES,
@@ -149,7 +149,7 @@ object Catalog {
         )
         add(
             Product(
-                "gazelle", "adidas Gazelle Indoor", "adidas", Category.SNEAKERS, "👟", 120.0,
+                "gazelle", "adidas Gazelle Indoor", "adidas", Category.SNEAKERS, 120.0,
                 listOf("Gazelle Indoor", "Gazelle 85"),
                 listOf("Blue/Gum", "Black/Gum", "Scarlet"),
                 SNEAKER_SIZES,
@@ -158,7 +158,7 @@ object Catalog {
         )
         add(
             Product(
-                "campus", "adidas Campus 00s", "adidas", Category.SNEAKERS, "👟", 110.0,
+                "campus", "adidas Campus 00s", "adidas", Category.SNEAKERS, 110.0,
                 listOf("Campus 00s", "Campus 00s W"),
                 listOf("Core Black", "Grey", "Dark Green"),
                 SNEAKER_SIZES,
@@ -167,7 +167,7 @@ object Catalog {
         )
         add(
             Product(
-                "nb9060", "New Balance 9060", "New Balance", Category.SNEAKERS, "👟", 160.0,
+                "nb9060", "New Balance 9060", "New Balance", Category.SNEAKERS, 160.0,
                 listOf("9060", "9060 Suede"),
                 listOf("Rain Cloud", "Black Castlerock", "Sea Salt"),
                 SNEAKER_SIZES,
@@ -176,7 +176,7 @@ object Catalog {
         )
         add(
             Product(
-                "oldskool", "Vans Old Skool", "Vans", Category.SNEAKERS, "👟", 80.0,
+                "oldskool", "Vans Old Skool", "Vans", Category.SNEAKERS, 80.0,
                 listOf("Old Skool", "Old Skool Platform"),
                 listOf("Black/White", "True White", "Navy"),
                 SNEAKER_SIZES,
@@ -185,7 +185,7 @@ object Catalog {
         )
         add(
             Product(
-                "gt2160", "ASICS GT-2160", "ASICS", Category.SNEAKERS, "👟", 140.0,
+                "gt2160", "ASICS GT-2160", "ASICS", Category.SNEAKERS, 140.0,
                 listOf("GT-2160", "GT-2160 W"),
                 listOf("White/Pure Silver", "Black/Pure Silver", "Cream/Oyster"),
                 SNEAKER_SIZES,
@@ -194,7 +194,7 @@ object Catalog {
         )
         add(
             Product(
-                "suede", "Puma Suede Classic", "Puma", Category.SNEAKERS, "👟", 85.0,
+                "suede", "Puma Suede Classic", "Puma", Category.SNEAKERS, 85.0,
                 listOf("Suede Classic XXI", "Suede XL"),
                 listOf("Black/White", "Peacoat", "Red"),
                 SNEAKER_SIZES,
@@ -203,7 +203,7 @@ object Catalog {
         )
         add(
             Product(
-                "clifton", "HOKA Clifton 9", "HOKA", Category.SNEAKERS, "👟", 150.0,
+                "clifton", "HOKA Clifton 9", "HOKA", Category.SNEAKERS, 150.0,
                 listOf("Clifton 9", "Clifton 9 Wide"),
                 listOf("Black/White", "Cerise", "Blue"),
                 SNEAKER_SIZES,
@@ -212,7 +212,7 @@ object Catalog {
         )
         add(
             Product(
-                "vomero5", "Nike Zoom Vomero 5", "Nike", Category.SNEAKERS, "👟", 169.99,
+                "vomero5", "Nike Zoom Vomero 5", "Nike", Category.SNEAKERS, 169.99,
                 listOf("Zoom Vomero 5", "Zoom Vomero 5 W"),
                 listOf("Photon Dust", "Black/Anthracite", "Pink Foam"),
                 SNEAKER_SIZES,
@@ -221,7 +221,7 @@ object Catalog {
         )
         add(
             Product(
-                "tn", "Nike Air Max Plus TN", "Nike", Category.SNEAKERS, "👟", 189.99,
+                "tn", "Nike Air Max Plus TN", "Nike", Category.SNEAKERS, 189.99,
                 listOf("Air Max Plus", "Air Max Plus OG"),
                 listOf("Black", "Triple White", "Hyper Blue"),
                 SNEAKER_SIZES,
@@ -231,7 +231,7 @@ object Catalog {
 
         add(
             Product(
-                "dm1460", "Dr. Martens 1460 Boot", "Dr. Martens", Category.BOOTS, "🥾", 199.0,
+                "dm1460", "Dr. Martens 1460 Boot", "Dr. Martens", Category.BOOTS, 199.0,
                 listOf("1460 Smooth", "1460 Pascal"),
                 listOf("Black", "Cherry Red", "White"),
                 BOOT_SIZES,
@@ -240,7 +240,7 @@ object Catalog {
         )
         add(
             Product(
-                "boston", "Birkenstock Boston Clog", "Birkenstock", Category.BOOTS, "🥾", 160.0,
+                "boston", "Birkenstock Boston Clog", "Birkenstock", Category.BOOTS, 160.0,
                 listOf("Boston Suede", "Boston Oiled Leather"),
                 listOf("Taupe", "Mocha", "Black"),
                 BOOT_SIZES,
@@ -249,7 +249,7 @@ object Catalog {
         )
         add(
             Product(
-                "timbs", "Timberland 6-Inch Premium Boot", "Timberland", Category.BOOTS, "🥾", 219.0,
+                "timbs", "Timberland 6-Inch Premium Boot", "Timberland", Category.BOOTS, 219.0,
                 listOf("6-Inch Premium", "6-Inch Premium WP"),
                 listOf("Wheat Nubuck", "Black Nubuck", "Dark Brown"),
                 BOOT_SIZES,
@@ -258,7 +258,7 @@ object Catalog {
         )
         add(
             Product(
-                "uggmini", "UGG Classic Mini II Boot", "UGG", Category.BOOTS, "🥾", 179.0,
+                "uggmini", "UGG Classic Mini II Boot", "UGG", Category.BOOTS, 179.0,
                 listOf("Classic Mini II", "Classic Ultra Mini"),
                 listOf("Chestnut", "Black", "Sand"),
                 BOOT_SIZES,
@@ -267,7 +267,7 @@ object Catalog {
         )
         add(
             Product(
-                "arizona", "Birkenstock Arizona Sandal", "Birkenstock", Category.BOOTS, "👡", 110.0,
+                "arizona", "Birkenstock Arizona Sandal", "Birkenstock", Category.BOOTS, 110.0,
                 listOf("Arizona Birko-Flor", "Arizona Soft Footbed"),
                 listOf("Mocha", "Black", "Taupe"),
                 BOOT_SIZES,
@@ -276,7 +276,7 @@ object Catalog {
         )
         add(
             Product(
-                "blundstone", "Blundstone 550 Chelsea Boot", "Blundstone", Category.BOOTS, "🥾", 209.0,
+                "blundstone", "Blundstone 550 Chelsea Boot", "Blundstone", Category.BOOTS, 209.0,
                 listOf("550 Original", "585 Classic"),
                 listOf("Rustic Brown", "Black", "Stout Brown"),
                 BOOT_SIZES,
@@ -285,7 +285,7 @@ object Catalog {
         )
         add(
             Product(
-                "jadon", "Dr. Martens Jadon Platform Boot", "Dr. Martens", Category.BOOTS, "🥾", 229.0,
+                "jadon", "Dr. Martens Jadon Platform Boot", "Dr. Martens", Category.BOOTS, 229.0,
                 listOf("Jadon Smooth", "Jadon Max"),
                 listOf("Black", "Cherry Red", "White"),
                 BOOT_SIZES,
@@ -295,7 +295,7 @@ object Catalog {
 
         add(
             Product(
-                "detroit", "Carhartt WIP Detroit Jacket", "Carhartt WIP", Category.OUTERWEAR, "🧥", 240.0,
+                "detroit", "Carhartt WIP Detroit Jacket", "Carhartt WIP", Category.OUTERWEAR, 240.0,
                 listOf("Detroit Jacket", "Detroit Jacket Rinsed"),
                 listOf("Hamilton Brown", "Black", "Blue"),
                 CLOTHING_SIZES,
@@ -304,7 +304,7 @@ object Catalog {
         )
         add(
             Product(
-                "nuptse", "The North Face 1996 Nuptse", "The North Face", Category.OUTERWEAR, "🧥", 350.0,
+                "nuptse", "The North Face 1996 Nuptse", "The North Face", Category.OUTERWEAR, 350.0,
                 listOf("Nuptse 1996", "Nuptse 1996 W"),
                 listOf("TNF Black", "Summit Navy", "Gardenia White"),
                 CLOTHING_SIZES,
@@ -313,7 +313,7 @@ object Catalog {
         )
         add(
             Product(
-                "betalt", "Arc'teryx Beta LT Jacket", "Arc'teryx", Category.OUTERWEAR, "🧥", 450.0,
+                "betalt", "Arc'teryx Beta LT Jacket", "Arc'teryx", Category.OUTERWEAR, 450.0,
                 listOf("Beta LT", "Beta LT W"),
                 listOf("Black", "Solitude", "Forage"),
                 CLOTHING_SIZES,
@@ -322,7 +322,7 @@ object Catalog {
         )
         add(
             Product(
-                "chilliwack", "Canada Goose Chilliwack Bomber", "Canada Goose", Category.OUTERWEAR, "🧥", 1395.0,
+                "chilliwack", "Canada Goose Chilliwack Bomber", "Canada Goose", Category.OUTERWEAR, 1395.0,
                 listOf("Chilliwack Bomber", "Chilliwack Bomber Heritage"),
                 listOf("Black", "Navy", "Military Green"),
                 CLOTHING_SIZES,
@@ -331,7 +331,7 @@ object Catalog {
         )
         add(
             Product(
-                "maya", "Moncler Maya Short Down Jacket", "Moncler", Category.OUTERWEAR, "🧥", 1450.0,
+                "maya", "Moncler Maya Short Down Jacket", "Moncler", Category.OUTERWEAR, 1450.0,
                 listOf("Maya", "Maya 70"),
                 listOf("Black", "Navy", "Olive"),
                 CLOTHING_SIZES,
@@ -340,7 +340,7 @@ object Catalog {
         )
         add(
             Product(
-                "softshell", "Stone Island Soft Shell-R Jacket", "Stone Island", Category.OUTERWEAR, "🧥", 590.0,
+                "softshell", "Stone Island Soft Shell-R Jacket", "Stone Island", Category.OUTERWEAR, 590.0,
                 listOf("Soft Shell-R", "Soft Shell-R Hooded"),
                 listOf("Black", "Navy", "Olive"),
                 CLOTHING_SIZES,
@@ -349,7 +349,7 @@ object Catalog {
         )
         add(
             Product(
-                "bedale", "Barbour Bedale Wax Jacket", "Barbour", Category.OUTERWEAR, "🧥", 369.0,
+                "bedale", "Barbour Bedale Wax Jacket", "Barbour", Category.OUTERWEAR, 369.0,
                 listOf("Bedale Wax", "Ashby Wax"),
                 listOf("Sage", "Navy", "Olive"),
                 CLOTHING_SIZES,
@@ -358,7 +358,7 @@ object Catalog {
         )
         add(
             Product(
-                "ma1", "Alpha Industries MA-1 Bomber", "Alpha Industries", Category.OUTERWEAR, "🧥", 189.0,
+                "ma1", "Alpha Industries MA-1 Bomber", "Alpha Industries", Category.OUTERWEAR, 189.0,
                 listOf("MA-1", "MA-1 VF 59"),
                 listOf("Black", "Sage Green", "Replica Blue"),
                 CLOTHING_SIZES,
@@ -367,7 +367,7 @@ object Catalog {
         )
         add(
             Product(
-                "denali", "The North Face Denali Jacket", "The North Face", Category.OUTERWEAR, "🧥", 200.0,
+                "denali", "The North Face Denali Jacket", "The North Face", Category.OUTERWEAR, 200.0,
                 listOf("Denali Jacket", "Denali Jacket W"),
                 listOf("TNF Black", "Summit Navy", "Almond Butter"),
                 CLOTHING_SIZES,
@@ -377,7 +377,7 @@ object Catalog {
 
         add(
             Product(
-                "bettersweater", "Patagonia Better Sweater Fleece", "Patagonia", Category.KNITWEAR, "🧶", 140.0,
+                "bettersweater", "Patagonia Better Sweater Fleece", "Patagonia", Category.KNITWEAR, 140.0,
                 listOf("Better Sweater 1/4 Zip", "Better Sweater Full Zip"),
                 listOf("Stonewash", "Black", "Oatmeal"),
                 CLOTHING_SIZES,
@@ -386,7 +386,7 @@ object Catalog {
         )
         add(
             Product(
-                "techfleece", "Nike Tech Fleece Hoodie", "Nike", Category.KNITWEAR, "🧶", 129.99,
+                "techfleece", "Nike Tech Fleece Hoodie", "Nike", Category.KNITWEAR, 129.99,
                 listOf("Tech Fleece Hoodie", "Tech Fleece Windrunner"),
                 listOf("Black", "Dark Grey Heather", "Olive"),
                 CLOTHING_SIZES,
@@ -395,7 +395,7 @@ object Catalog {
         )
         add(
             Product(
-                "thflag", "Tommy Hilfiger Flag Logo Hoodie", "Tommy Hilfiger", Category.KNITWEAR, "🧶", 129.90,
+                "thflag", "Tommy Hilfiger Flag Logo Hoodie", "Tommy Hilfiger", Category.KNITWEAR, 129.90,
                 listOf("Flag Logo Hoodie", "Flag Logo Crew"),
                 listOf("Navy", "Grey Heather", "White"),
                 CLOTHING_SIZES,
@@ -404,7 +404,7 @@ object Catalog {
         )
         add(
             Product(
-                "fogessentials", "Fear of God Essentials Hoodie", "Fear of God Essentials", Category.KNITWEAR, "🧶", 110.0,
+                "fogessentials", "Fear of God Essentials Hoodie", "Fear of God Essentials", Category.KNITWEAR, 110.0,
                 listOf("Pullover Hoodie", "Full-Zip Hoodie"),
                 listOf("Black", "Heather Oatmeal", "Dark Heather"),
                 CLOTHING_SIZES,
@@ -413,7 +413,7 @@ object Catalog {
         )
         add(
             Product(
-                "chase", "Carhartt WIP Hooded Chase Sweat", "Carhartt WIP", Category.KNITWEAR, "🧶", 99.0,
+                "chase", "Carhartt WIP Hooded Chase Sweat", "Carhartt WIP", Category.KNITWEAR, 99.0,
                 listOf("Hooded Chase Sweat", "Chase Sweatshirt"),
                 listOf("Black/Gold", "Dark Navy/Gold", "Grey Heather/Gold"),
                 CLOTHING_SIZES,
@@ -422,7 +422,7 @@ object Catalog {
         )
         add(
             Product(
-                "rlcable", "Ralph Lauren Cable-Knit Cotton Jumper", "Ralph Lauren", Category.KNITWEAR, "🧶", 219.0,
+                "rlcable", "Ralph Lauren Cable-Knit Cotton Jumper", "Ralph Lauren", Category.KNITWEAR, 219.0,
                 listOf("Cable-Knit Crew", "Cable-Knit Quarter Zip"),
                 listOf("Navy", "Cream", "Green"),
                 CLOTHING_SIZES,
@@ -431,7 +431,7 @@ object Catalog {
         )
         add(
             Product(
-                "stussyhood", "Stüssy Basic Hoodie", "Stüssy", Category.KNITWEAR, "🧶", 150.0,
+                "stussyhood", "Stüssy Basic Hoodie", "Stüssy", Category.KNITWEAR, 150.0,
                 listOf("Basic Hoodie", "Basic Zip Hoodie"),
                 listOf("Black", "Ash Heather", "Navy"),
                 CLOTHING_SIZES,
@@ -440,7 +440,7 @@ object Catalog {
         )
         add(
             Product(
-                "reverseweave", "Champion Reverse Weave Hoodie", "Champion", Category.KNITWEAR, "🧶", 90.0,
+                "reverseweave", "Champion Reverse Weave Hoodie", "Champion", Category.KNITWEAR, 90.0,
                 listOf("Reverse Weave Hoodie", "Reverse Weave Crew"),
                 listOf("Oxford Grey", "Black", "Navy"),
                 CLOTHING_SIZES,
@@ -450,7 +450,7 @@ object Catalog {
 
         add(
             Product(
-                "rlpolo", "Ralph Lauren Custom Slim Polo", "Ralph Lauren", Category.TOPS, "👕", 129.0,
+                "rlpolo", "Ralph Lauren Custom Slim Polo", "Ralph Lauren", Category.TOPS, 129.0,
                 listOf("Custom Slim Fit", "Classic Fit"),
                 listOf("Navy", "White", "Red"),
                 CLOTHING_SIZES,
@@ -459,7 +459,7 @@ object Catalog {
         )
         add(
             Product(
-                "l1212", "Lacoste L.12.12 Polo Shirt", "Lacoste", Category.TOPS, "👕", 110.0,
+                "l1212", "Lacoste L.12.12 Polo Shirt", "Lacoste", Category.TOPS, 110.0,
                 listOf("L.12.12 Classic Fit", "L.12.12 Slim Fit"),
                 listOf("White", "Navy", "Green"),
                 CLOTHING_SIZES,
@@ -468,7 +468,7 @@ object Catalog {
         )
         add(
             Product(
-                "pockettee", "Carhartt WIP Pocket T-shirt", "Carhartt WIP", Category.TOPS, "👕", 45.0,
+                "pockettee", "Carhartt WIP Pocket T-shirt", "Carhartt WIP", Category.TOPS, 45.0,
                 listOf("S/S Pocket T-shirt", "L/S Pocket T-shirt"),
                 listOf("Black", "White", "Hamilton Brown"),
                 CLOTHING_SIZES,
@@ -477,7 +477,7 @@ object Catalog {
         )
         add(
             Product(
-                "ckmonogram", "Calvin Klein Jeans Monogram T-shirt", "Calvin Klein", Category.TOPS, "👕", 45.0,
+                "ckmonogram", "Calvin Klein Jeans Monogram T-shirt", "Calvin Klein", Category.TOPS, 45.0,
                 listOf("Monogram Regular Fit", "Monogram Slim Fit"),
                 listOf("Black", "White", "Grey Heather"),
                 CLOTHING_SIZES,
@@ -486,7 +486,7 @@ object Catalog {
         )
         add(
             Product(
-                "clubtee", "Nike Sportswear Club T-shirt", "Nike", Category.TOPS, "👕", 29.99,
+                "clubtee", "Nike Sportswear Club T-shirt", "Nike", Category.TOPS, 29.99,
                 listOf("Club T-shirt", "Club Max90 T-shirt"),
                 listOf("Black", "White", "Dark Grey Heather"),
                 CLOTHING_SIZES,
@@ -495,7 +495,7 @@ object Catalog {
         )
         add(
             Product(
-                "bossshirt", "BOSS Slim-Fit Stretch Cotton Shirt", "BOSS", Category.TOPS, "👔", 129.0,
+                "bossshirt", "BOSS Slim-Fit Stretch Cotton Shirt", "BOSS", Category.TOPS, 129.0,
                 listOf("H-Hank Slim Fit", "Joe Regular Fit"),
                 listOf("White", "Light Blue", "Black"),
                 CLOTHING_SIZES,
@@ -505,7 +505,7 @@ object Catalog {
 
         add(
             Product(
-                "lv501", "Levi's 501 Original", "Levi's", Category.JEANS, "👖", 109.90,
+                "lv501", "Levi's 501 Original", "Levi's", Category.JEANS, 109.90,
                 listOf("501 Original", "501 '93"),
                 listOf("Indigo", "Black", "Stonewash"),
                 JEANS_SIZES,
@@ -514,7 +514,7 @@ object Catalog {
         )
         add(
             Product(
-                "lv511", "Levi's 511 Slim Fit", "Levi's", Category.JEANS, "👖", 99.90,
+                "lv511", "Levi's 511 Slim Fit", "Levi's", Category.JEANS, 99.90,
                 listOf("511 Slim", "511 Slim Flex"),
                 listOf("Dark Indigo", "Black", "Mid Wash"),
                 JEANS_SIZES,
@@ -523,7 +523,7 @@ object Catalog {
         )
         add(
             Product(
-                "dickies874", "Dickies 874 Work Trousers", "Dickies", Category.JEANS, "👖", 65.0,
+                "dickies874", "Dickies 874 Work Trousers", "Dickies", Category.JEANS, 65.0,
                 listOf("874 Original Fit", "872 Slim Fit"),
                 listOf("Black", "Khaki", "Dark Navy"),
                 JEANS_SIZES,
@@ -532,7 +532,7 @@ object Catalog {
         )
         add(
             Product(
-                "singleknee", "Carhartt WIP Single Knee Pant", "Carhartt WIP", Category.JEANS, "👖", 119.0,
+                "singleknee", "Carhartt WIP Single Knee Pant", "Carhartt WIP", Category.JEANS, 119.0,
                 listOf("Single Knee Pant", "Double Knee Pant"),
                 listOf("Black", "Hamilton Brown", "Blue"),
                 JEANS_SIZES,
@@ -541,7 +541,7 @@ object Catalog {
         )
         add(
             Product(
-                "dstrukt", "Diesel D-Strukt Slim Jeans", "Diesel", Category.JEANS, "👖", 150.0,
+                "dstrukt", "Diesel D-Strukt Slim Jeans", "Diesel", Category.JEANS, 150.0,
                 listOf("2019 D-Strukt", "2023 D-Finitive"),
                 listOf("Dark Blue", "Black", "Light Blue"),
                 JEANS_SIZES,
@@ -550,7 +550,7 @@ object Catalog {
         )
         add(
             Product(
-                "acne1996", "Acne Studios 1996 Loose Fit Jeans", "Acne Studios", Category.JEANS, "👖", 320.0,
+                "acne1996", "Acne Studios 1996 Loose Fit Jeans", "Acne Studios", Category.JEANS, 320.0,
                 listOf("1996 Loose Fit", "1991 Slim Fit"),
                 listOf("Mid Blue", "Black", "Light Blue"),
                 JEANS_SIZES,
@@ -560,7 +560,7 @@ object Catalog {
 
         add(
             Product(
-                "techjogger", "Nike Tech Fleece Joggers", "Nike", Category.SPORTSWEAR, "🎽", 109.99,
+                "techjogger", "Nike Tech Fleece Joggers", "Nike", Category.SPORTSWEAR, 109.99,
                 listOf("Tech Fleece Jogger", "Tech Fleece Open Hem"),
                 listOf("Black", "Dark Grey Heather", "Light Carbon Heather"),
                 CLOTHING_SIZES,
@@ -569,7 +569,7 @@ object Catalog {
         )
         add(
             Product(
-                "firebird", "adidas Adicolor Firebird Track Top", "adidas", Category.SPORTSWEAR, "🎽", 90.0,
+                "firebird", "adidas Adicolor Firebird Track Top", "adidas", Category.SPORTSWEAR, 90.0,
                 listOf("Firebird Track Top", "Beckenbauer Track Top"),
                 listOf("Black/White", "Navy/White", "Green/White"),
                 CLOTHING_SIZES,
@@ -578,7 +578,7 @@ object Catalog {
         )
         add(
             Product(
-                "tiro24", "adidas Tiro 24 Training Pants", "adidas", Category.SPORTSWEAR, "🎽", 55.0,
+                "tiro24", "adidas Tiro 24 Training Pants", "adidas", Category.SPORTSWEAR, 55.0,
                 listOf("Tiro 24 Training Pants", "Tiro 24 Sweat Pants"),
                 listOf("Black/White", "Team Navy", "Team Royal Blue"),
                 CLOTHING_SIZES,
@@ -587,7 +587,7 @@ object Catalog {
         )
         add(
             Product(
-                "irongate", "Trapstar Irongate Tracksuit", "Trapstar", Category.SPORTSWEAR, "🎽", 200.0,
+                "irongate", "Trapstar Irongate Tracksuit", "Trapstar", Category.SPORTSWEAR, 200.0,
                 listOf("Irongate Chenille", "Irongate Arch"),
                 listOf("Black/Grey", "Black/Red", "Navy"),
                 CLOTHING_SIZES,
@@ -596,7 +596,7 @@ object Catalog {
         )
         add(
             Product(
-                "uatech", "Under Armour Tech 2.0 T-shirt", "Under Armour", Category.SPORTSWEAR, "🎽", 30.0,
+                "uatech", "Under Armour Tech 2.0 T-shirt", "Under Armour", Category.SPORTSWEAR, 30.0,
                 listOf("Tech 2.0 Short Sleeve", "Tech 2.0 Long Sleeve"),
                 listOf("Black", "Academy Blue", "Red"),
                 CLOTHING_SIZES,
@@ -606,7 +606,7 @@ object Catalog {
 
         add(
             Product(
-                "ganni", "Ganni Printed Mesh Midi Dress", "Ganni", Category.DRESSES, "👗", 265.0,
+                "ganni", "Ganni Printed Mesh Midi Dress", "Ganni", Category.DRESSES, 265.0,
                 listOf("Mesh Midi", "Mesh Maxi"),
                 listOf("Black", "Flower Print", "Egret"),
                 CLOTHING_SIZES,
@@ -615,7 +615,7 @@ object Catalog {
         )
         add(
             Product(
-                "selfportrait", "Self-Portrait Lace Midi Dress", "Self-Portrait", Category.DRESSES, "👗", 420.0,
+                "selfportrait", "Self-Portrait Lace Midi Dress", "Self-Portrait", Category.DRESSES, 420.0,
                 listOf("Lace Midi", "Lace Mini"),
                 listOf("Black", "Cream", "Pink"),
                 CLOTHING_SIZES,
@@ -624,7 +624,7 @@ object Catalog {
         )
         add(
             Product(
-                "rotate", "ROTATE Sequin Mini Dress", "ROTATE", Category.DRESSES, "👗", 330.0,
+                "rotate", "ROTATE Sequin Mini Dress", "ROTATE", Category.DRESSES, 330.0,
                 listOf("Sequin Mini", "Sequin Wrap Mini"),
                 listOf("Black", "Silver", "Pink"),
                 CLOTHING_SIZES,
@@ -633,7 +633,7 @@ object Catalog {
         )
         add(
             Product(
-                "adella", "Free People Adella Maxi Slip Dress", "Free People", Category.DRESSES, "👗", 128.0,
+                "adella", "Free People Adella Maxi Slip Dress", "Free People", Category.DRESSES, 128.0,
                 listOf("Adella Maxi Slip", "Adella Mini Slip"),
                 listOf("Black", "Ivory", "Sage"),
                 CLOTHING_SIZES,
@@ -643,7 +643,7 @@ object Catalog {
 
         add(
             Product(
-                "lepliage", "Longchamp Le Pliage Tote", "Longchamp", Category.BAGS, "👜", 130.0,
+                "lepliage", "Longchamp Le Pliage Tote", "Longchamp", Category.BAGS, 130.0,
                 listOf("Le Pliage M", "Le Pliage L"),
                 listOf("Black", "Navy", "Bilberry"),
                 ONE_SIZE,
@@ -652,7 +652,7 @@ object Catalog {
         )
         add(
             Product(
-                "tabby", "Coach Tabby Shoulder Bag 26", "Coach", Category.BAGS, "👜", 450.0,
+                "tabby", "Coach Tabby Shoulder Bag 26", "Coach", Category.BAGS, 450.0,
                 listOf("Tabby 26", "Tabby 20"),
                 listOf("Brass/Black", "Silver/Chalk", "Brass/Wine"),
                 ONE_SIZE,
@@ -661,7 +661,7 @@ object Catalog {
         )
         add(
             Product(
-                "jetset", "Michael Kors Jet Set Tote", "Michael Kors", Category.BAGS, "👜", 348.0,
+                "jetset", "Michael Kors Jet Set Tote", "Michael Kors", Category.BAGS, 348.0,
                 listOf("Jet Set Large", "Jet Set Medium"),
                 listOf("Black", "Vanilla", "Brown"),
                 ONE_SIZE,
@@ -670,7 +670,7 @@ object Catalog {
         )
         add(
             Product(
-                "kanken", "Fjällräven Kånken Backpack", "Fjällräven", Category.BAGS, "🎒", 115.0,
+                "kanken", "Fjällräven Kånken Backpack", "Fjällräven", Category.BAGS, 115.0,
                 listOf("Kånken", "Kånken Mini"),
                 listOf("Black", "Navy", "Frost Green"),
                 ONE_SIZE,
@@ -679,7 +679,7 @@ object Catalog {
         )
         add(
             Product(
-                "littleamerica", "Herschel Little America Backpack", "Herschel", Category.BAGS, "🎒", 110.0,
+                "littleamerica", "Herschel Little America Backpack", "Herschel", Category.BAGS, 110.0,
                 listOf("Little America", "Little America Mid"),
                 listOf("Black", "Navy", "Ash Rose"),
                 ONE_SIZE,
@@ -689,7 +689,7 @@ object Catalog {
 
         add(
             Product(
-                "59fifty", "New Era 59FIFTY New York Yankees Cap", "New Era", Category.HATS, "🧢", 45.0,
+                "59fifty", "New Era 59FIFTY New York Yankees Cap", "New Era", Category.HATS, 45.0,
                 listOf("59FIFTY Fitted", "59FIFTY Low Profile"),
                 listOf("Black", "Navy", "Grey"),
                 CAP_SIZES,
@@ -698,7 +698,7 @@ object Catalog {
         )
         add(
             Product(
-                "watchhat", "Carhartt WIP Acrylic Watch Hat", "Carhartt WIP", Category.HATS, "🧢", 25.0,
+                "watchhat", "Carhartt WIP Acrylic Watch Hat", "Carhartt WIP", Category.HATS, 25.0,
                 listOf("Acrylic Watch Hat", "Short Watch Hat"),
                 listOf("Black", "Hamilton Brown", "Grey Heather"),
                 ONE_SIZE,
@@ -707,7 +707,7 @@ object Catalog {
         )
         add(
             Product(
-                "clubcap", "Nike Club Unstructured Cap", "Nike", Category.HATS, "🧢", 24.99,
+                "clubcap", "Nike Club Unstructured Cap", "Nike", Category.HATS, 24.99,
                 listOf("Club Cap", "Club Futura Cap"),
                 listOf("Black", "White", "Navy"),
                 ONE_SIZE,
@@ -716,7 +716,7 @@ object Catalog {
         )
         add(
             Product(
-                "rlcap", "Ralph Lauren Classic Chino Cap", "Ralph Lauren", Category.HATS, "🧢", 59.0,
+                "rlcap", "Ralph Lauren Classic Chino Cap", "Ralph Lauren", Category.HATS, 59.0,
                 listOf("Classic Chino Cap", "Big Pony Cap"),
                 listOf("Navy", "Black", "Stone"),
                 ONE_SIZE,
@@ -726,7 +726,7 @@ object Catalog {
 
         add(
             Product(
-                "acnescarf", "Acne Studios Face Logo Scarf", "Acne Studios", Category.ACCESSORIES, "🧣", 220.0,
+                "acnescarf", "Acne Studios Face Logo Scarf", "Acne Studios", Category.ACCESSORIES, 220.0,
                 listOf("Face Wool Scarf", "Face Mohair Scarf"),
                 listOf("Grey Melange", "Black", "Pink"),
                 ONE_SIZE,
@@ -735,7 +735,7 @@ object Catalog {
         )
         add(
             Product(
-                "wayfarer", "Ray-Ban Wayfarer Classic", "Ray-Ban", Category.ACCESSORIES, "🕶️", 165.0,
+                "wayfarer", "Ray-Ban Wayfarer Classic", "Ray-Ban", Category.ACCESSORIES, 165.0,
                 listOf("RB2140 50 mm", "RB2140 54 mm"),
                 listOf("Black/G-15", "Tortoise/Green", "Blue/Grey"),
                 ONE_SIZE,
@@ -744,7 +744,7 @@ object Catalog {
         )
         add(
             Product(
-                "aviator", "Ray-Ban Aviator Classic", "Ray-Ban", Category.ACCESSORIES, "🕶️", 170.0,
+                "aviator", "Ray-Ban Aviator Classic", "Ray-Ban", Category.ACCESSORIES, 170.0,
                 listOf("RB3025 58 mm", "RB3025 62 mm"),
                 listOf("Gold/G-15", "Silver/Grey Mirror", "Black/Green"),
                 ONE_SIZE,
@@ -753,7 +753,7 @@ object Catalog {
         )
         add(
             Product(
-                "holbrook", "Oakley Holbrook", "Oakley", Category.ACCESSORIES, "🕶️", 150.0,
+                "holbrook", "Oakley Holbrook", "Oakley", Category.ACCESSORIES, 150.0,
                 listOf("Holbrook", "Holbrook XL"),
                 listOf("Matte Black", "Polished Clear", "Tortoise"),
                 ONE_SIZE,
@@ -762,7 +762,7 @@ object Catalog {
         )
         add(
             Product(
-                "marmont", "Gucci GG Marmont Leather Belt", "Gucci", Category.ACCESSORIES, "👝", 450.0,
+                "marmont", "Gucci GG Marmont Leather Belt", "Gucci", Category.ACCESSORIES, 450.0,
                 listOf("3 cm Belt", "4 cm Belt"),
                 listOf("Black", "Brown", "White"),
                 BELT_SIZES,
@@ -772,7 +772,7 @@ object Catalog {
 
         add(
             Product(
-                "cubanlink", "Cernucci Miami Cuban Link Chain", "Cernucci", Category.CHAINS, "⛓️", 115.0,
+                "cubanlink", "Cernucci Miami Cuban Link Chain", "Cernucci", Category.CHAINS, 115.0,
                 listOf("8 mm", "10 mm"),
                 listOf("Gold", "Silver"),
                 MENS_CHAIN_LENGTHS,
@@ -781,7 +781,7 @@ object Catalog {
         )
         add(
             Product(
-                "diamondcuban", "The GLD Shop Diamond Cuban Link Chain", "The GLD Shop", Category.CHAINS, "⛓️", 399.0,
+                "diamondcuban", "The GLD Shop Diamond Cuban Link Chain", "The GLD Shop", Category.CHAINS, 399.0,
                 listOf("8 mm", "12 mm"),
                 listOf("Yellow Gold", "White Gold", "Rose Gold"),
                 MENS_CHAIN_LENGTHS,
@@ -790,7 +790,7 @@ object Catalog {
         )
         add(
             Product(
-                "rope", "Jaxxon Rope Chain", "Jaxxon", Category.CHAINS, "⛓️", 139.0,
+                "rope", "Jaxxon Rope Chain", "Jaxxon", Category.CHAINS, 139.0,
                 listOf("3 mm", "5 mm"),
                 listOf("Gold", "Silver"),
                 MENS_CHAIN_LENGTHS,
@@ -799,7 +799,7 @@ object Catalog {
         )
         add(
             Product(
-                "tennischain", "King Ice Tennis Chain", "King Ice", Category.CHAINS, "💎", 129.0,
+                "tennischain", "King Ice Tennis Chain", "King Ice", Category.CHAINS, 129.0,
                 listOf("4 mm", "5 mm"),
                 listOf("Gold", "White Gold"),
                 MENS_CHAIN_LENGTHS,
@@ -808,7 +808,7 @@ object Catalog {
         )
         add(
             Product(
-                "figaro", "Craftd Figaro Chain", "Craftd", Category.CHAINS, "⛓️", 69.0,
+                "figaro", "Craftd Figaro Chain", "Craftd", Category.CHAINS, 69.0,
                 listOf("3 mm", "5 mm"),
                 listOf("Gold", "Silver"),
                 MENS_CHAIN_LENGTHS,
@@ -817,7 +817,7 @@ object Catalog {
         )
         add(
             Product(
-                "boxchain", "Vitaly Box Chain Necklace", "Vitaly", Category.CHAINS, "⛓️", 75.0,
+                "boxchain", "Vitaly Box Chain Necklace", "Vitaly", Category.CHAINS, 75.0,
                 listOf("Box Chain", "Cable Chain"),
                 listOf("Silver", "Gold"),
                 MENS_CHAIN_LENGTHS,
@@ -826,7 +826,7 @@ object Catalog {
         )
         add(
             Product(
-                "crosspendant", "Hatton Labs Cross Pendant Necklace", "Hatton Labs", Category.CHAINS, "✝️", 250.0,
+                "crosspendant", "Hatton Labs Cross Pendant Necklace", "Hatton Labs", Category.CHAINS, 250.0,
                 listOf("Cross Pendant", "Mini Cross Pendant"),
                 listOf("Silver", "Gold"),
                 MENS_CHAIN_LENGTHS,
@@ -835,7 +835,7 @@ object Catalog {
         )
         add(
             Product(
-                "orb", "Vivienne Westwood Mini Bas Relief Pendant", "Vivienne Westwood", Category.CHAINS, "💫", 145.0,
+                "orb", "Vivienne Westwood Mini Bas Relief Pendant", "Vivienne Westwood", Category.CHAINS, 145.0,
                 listOf("Mini Bas Relief", "Petite Orb"),
                 listOf("Gold", "Silver", "Rose Gold"),
                 ONE_SIZE,
@@ -844,7 +844,7 @@ object Catalog {
         )
         add(
             Product(
-                "curb", "Tom Wood Curb Chain", "Tom Wood", Category.CHAINS, "⛓️", 395.0,
+                "curb", "Tom Wood Curb Chain", "Tom Wood", Category.CHAINS, 395.0,
                 listOf("Curb Chain M", "Curb Chain L"),
                 listOf("Silver", "Gold"),
                 MENS_CHAIN_LENGTHS,
@@ -853,7 +853,7 @@ object Catalog {
         )
         add(
             Product(
-                "axiom", "Missoma Axiom Chain Necklace", "Missoma", Category.CHAINS, "⛓️", 149.0,
+                "axiom", "Missoma Axiom Chain Necklace", "Missoma", Category.CHAINS, 149.0,
                 listOf("Axiom Chain", "Chunky Axiom Chain"),
                 listOf("Gold", "Silver"),
                 CHAIN_LENGTHS,
@@ -862,7 +862,7 @@ object Catalog {
         )
         add(
             Product(
-                "swarnecklace", "Swarovski Millenia Necklace", "Swarovski", Category.CHAINS, "💎", 145.0,
+                "swarnecklace", "Swarovski Millenia Necklace", "Swarovski", Category.CHAINS, 145.0,
                 listOf("Millenia Pendant", "Millenia Collar"),
                 listOf("Rhodium", "Rose Gold", "Gold"),
                 CHAIN_LENGTHS,
@@ -872,7 +872,7 @@ object Catalog {
 
         add(
             Product(
-                "pandorabr", "Pandora Moments Snake Chain Bracelet", "Pandora", Category.JEWELLERY, "💍", 79.0,
+                "pandorabr", "Pandora Moments Snake Chain Bracelet", "Pandora", Category.JEWELLERY, 79.0,
                 listOf("Sterling Silver", "14k Rose Gold-plated"),
                 listOf("Silver", "Rose Gold", "Gold"),
                 BRACELET_LENGTHS,
@@ -881,7 +881,7 @@ object Catalog {
         )
         add(
             Product(
-                "mejurihoops", "Mejuri Bold Hoops", "Mejuri", Category.JEWELLERY, "💫", 128.0,
+                "mejurihoops", "Mejuri Bold Hoops", "Mejuri", Category.JEWELLERY, 128.0,
                 listOf("14k Gold Vermeil", "Sterling Silver"),
                 listOf("Gold", "Silver"),
                 ONE_SIZE,
@@ -890,7 +890,7 @@ object Catalog {
         )
         add(
             Product(
-                "mvsiren", "Monica Vinader Siren Muse Ring", "Monica Vinader", Category.JEWELLERY, "💍", 195.0,
+                "mvsiren", "Monica Vinader Siren Muse Ring", "Monica Vinader", Category.JEWELLERY, 195.0,
                 listOf("Sterling Silver", "18k Gold Vermeil"),
                 listOf("Silver", "Gold"),
                 RING_SIZES,
@@ -899,7 +899,7 @@ object Catalog {
         )
         add(
             Product(
-                "tsring", "Thomas Sabo Charm Club Ring", "Thomas Sabo", Category.JEWELLERY, "💍", 98.0,
+                "tsring", "Thomas Sabo Charm Club Ring", "Thomas Sabo", Category.JEWELLERY, 98.0,
                 listOf("Charm Club", "Charming"),
                 listOf("Silver", "Gold", "Rose Gold"),
                 RING_SIZES,
@@ -908,7 +908,7 @@ object Catalog {
         )
         add(
             Product(
-                "swarstuds", "Swarovski Millenia Stud Earrings", "Swarovski", Category.JEWELLERY, "💎", 99.0,
+                "swarstuds", "Swarovski Millenia Stud Earrings", "Swarovski", Category.JEWELLERY, 99.0,
                 listOf("Square Cut Studs", "Round Cut Studs"),
                 listOf("Rhodium", "Gold", "Rose Gold"),
                 ONE_SIZE,
@@ -917,7 +917,7 @@ object Catalog {
         )
         add(
             Product(
-                "tennisbracelet", "Ana Luisa Tennis Bracelet", "Ana Luisa", Category.JEWELLERY, "💎", 105.0,
+                "tennisbracelet", "Ana Luisa Tennis Bracelet", "Ana Luisa", Category.JEWELLERY, 105.0,
                 listOf("Classic Tennis", "Petite Tennis"),
                 listOf("Gold", "Silver"),
                 BRACELET_LENGTHS,
@@ -926,7 +926,7 @@ object Catalog {
         )
         add(
             Product(
-                "signet", "Serge DeNimes Oval Signet Ring", "Serge DeNimes", Category.JEWELLERY, "💍", 95.0,
+                "signet", "Serge DeNimes Oval Signet Ring", "Serge DeNimes", Category.JEWELLERY, 95.0,
                 listOf("Oval Signet", "Square Signet"),
                 listOf("Silver", "Gold"),
                 RING_SIZES,
@@ -935,7 +935,7 @@ object Catalog {
         )
         add(
             Product(
-                "cubanbracelet", "Cernucci Cuban Link Bracelet", "Cernucci", Category.JEWELLERY, "⛓️", 69.0,
+                "cubanbracelet", "Cernucci Cuban Link Bracelet", "Cernucci", Category.JEWELLERY, 69.0,
                 listOf("6 mm", "8 mm"),
                 listOf("Gold", "Silver"),
                 MENS_BRACELET_LENGTHS,
@@ -945,7 +945,7 @@ object Catalog {
 
         add(
             Product(
-                "dwatch", "Daniel Wellington Petite Melrose", "Daniel Wellington", Category.WATCHES, "⌚", 179.0,
+                "dwatch", "Daniel Wellington Petite Melrose", "Daniel Wellington", Category.WATCHES, 179.0,
                 listOf("28 mm", "32 mm"),
                 listOf("Rose Gold", "Gold", "Silver"),
                 ONE_SIZE,
@@ -954,7 +954,7 @@ object Catalog {
         )
         add(
             Product(
-                "seiko5", "Seiko 5 Sports SRPD", "Seiko", Category.WATCHES, "⌚", 320.0,
+                "seiko5", "Seiko 5 Sports SRPD", "Seiko", Category.WATCHES, 320.0,
                 listOf("SRPD55 Black", "SRPD51 Blue"),
                 listOf("Black", "Blue", "Green"),
                 ONE_SIZE,
@@ -963,7 +963,7 @@ object Catalog {
         )
         add(
             Product(
-                "casio", "Casio Vintage A168", "Casio", Category.WATCHES, "⌚", 69.90,
+                "casio", "Casio Vintage A168", "Casio", Category.WATCHES, 69.90,
                 listOf("A168WA Steel", "A168WEGB Gold"),
                 listOf("Silver", "Gold", "Black"),
                 ONE_SIZE,
@@ -972,7 +972,7 @@ object Catalog {
         )
         add(
             Product(
-                "ga2100", "Casio G-Shock GA-2100", "Casio", Category.WATCHES, "⌚", 99.0,
+                "ga2100", "Casio G-Shock GA-2100", "Casio", Category.WATCHES, 99.0,
                 listOf("GA-2100 Analog-Digital", "GA-B2100 Solar"),
                 listOf("Black", "Olive", "White"),
                 ONE_SIZE,
@@ -981,7 +981,7 @@ object Catalog {
         )
         add(
             Product(
-                "prx", "Tissot PRX 40 mm", "Tissot", Category.WATCHES, "⌚", 375.0,
+                "prx", "Tissot PRX 40 mm", "Tissot", Category.WATCHES, 375.0,
                 listOf("PRX Quartz", "PRX Powermatic 80"),
                 listOf("Blue", "Green", "Silver"),
                 ONE_SIZE,
@@ -990,7 +990,7 @@ object Catalog {
         )
         add(
             Product(
-                "khakifield", "Hamilton Khaki Field Mechanical", "Hamilton", Category.WATCHES, "⌚", 575.0,
+                "khakifield", "Hamilton Khaki Field Mechanical", "Hamilton", Category.WATCHES, 575.0,
                 listOf("38 mm", "42 mm"),
                 listOf("Black", "Green", "Khaki"),
                 ONE_SIZE,
@@ -999,7 +999,7 @@ object Catalog {
         )
         add(
             Product(
-                "presage", "Seiko Presage Cocktail Time", "Seiko", Category.WATCHES, "⌚", 450.0,
+                "presage", "Seiko Presage Cocktail Time", "Seiko", Category.WATCHES, 450.0,
                 listOf("Cocktail Time", "Cocktail Time Star Bar"),
                 listOf("Ice Blue", "Blue", "Brown"),
                 ONE_SIZE,
@@ -1008,7 +1008,7 @@ object Catalog {
         )
         add(
             Product(
-                "tsuyosa", "Citizen Tsuyosa Automatic", "Citizen", Category.WATCHES, "⌚", 399.0,
+                "tsuyosa", "Citizen Tsuyosa Automatic", "Citizen", Category.WATCHES, 399.0,
                 listOf("40 mm", "37 mm"),
                 listOf("Turquoise", "Yellow", "Black"),
                 ONE_SIZE,
@@ -1017,7 +1017,7 @@ object Catalog {
         )
         add(
             Product(
-                "qtimex", "Timex Q Reissue", "Timex", Category.WATCHES, "⌚", 179.0,
+                "qtimex", "Timex Q Reissue", "Timex", Category.WATCHES, 179.0,
                 listOf("Q Reissue 38 mm", "Q Falcon Eye"),
                 listOf("Blue/Red", "Black", "Blue"),
                 ONE_SIZE,
@@ -1026,7 +1026,7 @@ object Catalog {
         )
         add(
             Product(
-                "grant", "Fossil Grant Chronograph", "Fossil", Category.WATCHES, "⌚", 169.0,
+                "grant", "Fossil Grant Chronograph", "Fossil", Category.WATCHES, 169.0,
                 listOf("Grant 44 mm", "Grant Sport 44 mm"),
                 listOf("Brown/Rose Gold", "Black", "Navy"),
                 ONE_SIZE,
@@ -1035,7 +1035,7 @@ object Catalog {
         )
         add(
             Product(
-                "formula1", "TAG Heuer Formula 1 Quartz", "TAG Heuer", Category.WATCHES, "⌚", 1700.0,
+                "formula1", "TAG Heuer Formula 1 Quartz", "TAG Heuer", Category.WATCHES, 1700.0,
                 listOf("43 mm", "38 mm"),
                 listOf("Black", "Blue", "Green"),
                 ONE_SIZE,
@@ -1044,7 +1044,7 @@ object Catalog {
         )
         add(
             Product(
-                "applewatchse", "Apple Watch SE", "Apple", Category.WATCHES, "⌚", 279.0,
+                "applewatchse", "Apple Watch SE", "Apple", Category.WATCHES, 279.0,
                 listOf("40 mm GPS", "44 mm GPS"),
                 listOf("Midnight", "Starlight", "Silver"),
                 WATCH_BANDS,
@@ -1053,7 +1053,7 @@ object Catalog {
         )
         add(
             Product(
-                "fr265", "Garmin Forerunner 265", "Garmin", Category.WATCHES, "⌚", 449.99,
+                "fr265", "Garmin Forerunner 265", "Garmin", Category.WATCHES, 449.99,
                 listOf("42 mm", "46 mm"),
                 listOf("Black", "Whitestone", "Aqua"),
                 ONE_SIZE,
