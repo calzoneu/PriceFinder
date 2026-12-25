@@ -10,10 +10,11 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import com.pricefinder.app.model.Category
 
 @Immutable
 data class PriceFinderColors(
@@ -39,17 +40,17 @@ data class PriceFinderColors(
 )
 
 private val LightColors = PriceFinderColors(
-    paper = Color(0xFFF7F6FB),
+    paper = Color(0xFFFFFFFF),
     surface = Color(0xFFFFFFFF),
-    surface2 = Color(0xFFF5F4F9),
-    surface3 = Color(0xFFEDECF3),
+    surface2 = Color(0xFFF2F4F7),
+    surface3 = Color(0xFFE8EEFF),
     ink = Color(0xFF191A21),
     ink2 = Color(0xFF4C4E5B),
-    ink3 = Color(0xFF7E8190),
-    line = Color(0xFFE1E0E9),
+    ink3 = Color(0xFF555C68),
+    line = Color(0xFFE3E5E9),
     line2 = Color(0xFFD3D2DE),
-    accent = Color(0xFF191A21),
-    accentSoft = Color(0xFFEDECF3),
+    accent = Color(0xFF214EDA),
+    accentSoft = Color(0xFFE8EEFF),
     onAccent = Color(0xFFFFFFFF),
     good = Color(0xFF166B45),
     goodSoft = Color(0xFFDDF0E6),
@@ -61,17 +62,17 @@ private val LightColors = PriceFinderColors(
 )
 
 private val DarkColors = PriceFinderColors(
-    paper = Color(0xFF0E0F14),
-    surface = Color(0xFF191B23),
-    surface2 = Color(0xFF21232D),
+    paper = Color(0xFF141518),
+    surface = Color(0xFF181A1E),
+    surface2 = Color(0xFF24272D),
     surface3 = Color(0xFF282A36),
     ink = Color(0xFFF1F1F6),
     ink2 = Color(0xFFB6B9C6),
-    ink3 = Color(0xFF828699),
+    ink3 = Color(0xFFBCC1CB),
     line = Color(0xFF2B2D39),
     line2 = Color(0xFF373A48),
-    accent = Color(0xFFF1F1F6),
-    accentSoft = Color(0xFF2B2D39),
+    accent = Color(0xFFA9BEFF),
+    accentSoft = Color(0xFF203361),
     onAccent = Color(0xFF191A21),
     good = Color(0xFF54D493),
     goodSoft = Color(0xFF12301F),
@@ -82,55 +83,18 @@ private val DarkColors = PriceFinderColors(
     criticalSoft = Color(0xFF3A1E1B)
 )
 
-@Immutable
-data class CategoryHue(val container: Color, val content: Color, val onContainer: Color)
-
-private enum class Ramp(val light: CategoryHue, val dark: CategoryHue) {
-    BLUE(
-        CategoryHue(Color(0xFFE6F1FB), Color(0xFF185FA5), Color(0xFF0C447C)),
-        CategoryHue(Color(0xFF0E2D4D), Color(0xFF85B7EB), Color(0xFFB5D4F4))
-    ),
-    TEAL(
-        CategoryHue(Color(0xFFE1F5EE), Color(0xFF0F6E56), Color(0xFF085041)),
-        CategoryHue(Color(0xFF0B3A31), Color(0xFF5DCAA5), Color(0xFF9FE1CB))
-    ),
-    PURPLE(
-        CategoryHue(Color(0xFFEEEDFE), Color(0xFF534AB7), Color(0xFF3C3489)),
-        CategoryHue(Color(0xFF2A2560), Color(0xFFAFA9EC), Color(0xFFCECBF6))
-    ),
-    CORAL(
-        CategoryHue(Color(0xFFFAECE7), Color(0xFF993C1D), Color(0xFF712B13)),
-        CategoryHue(Color(0xFF4A2112), Color(0xFFF0997B), Color(0xFFF5C4B3))
-    ),
-    PINK(
-        CategoryHue(Color(0xFFFBEAF0), Color(0xFF993556), Color(0xFF72243E)),
-        CategoryHue(Color(0xFF4B1A2E), Color(0xFFED93B1), Color(0xFFF4C0D1))
-    ),
-    AMBER(
-        CategoryHue(Color(0xFFFAEEDA), Color(0xFF854F0B), Color(0xFF633806)),
-        CategoryHue(Color(0xFF442A08), Color(0xFFEF9F27), Color(0xFFFAC775))
-    )
-}
-
-private fun Category.ramp(): Ramp = when (this) {
-    Category.SNEAKERS, Category.JEANS, Category.ACCESSORIES -> Ramp.BLUE
-    Category.OUTERWEAR, Category.SPORTSWEAR -> Ramp.TEAL
-    Category.TOPS, Category.WATCHES -> Ramp.PURPLE
-    Category.KNITWEAR, Category.HATS -> Ramp.CORAL
-    Category.DRESSES, Category.JEWELLERY -> Ramp.PINK
-    Category.BOOTS, Category.BAGS, Category.CHAINS -> Ramp.AMBER
-}
-
 val LocalPriceFinderColors = staticCompositionLocalOf { LightColors }
-private val LocalDarkTheme = staticCompositionLocalOf { false }
+
 
 object PF {
+    val gutter = 20.dp
+    val gap = 12.dp
+    val shape = RoundedCornerShape(12.dp)
+    val chip = RoundedCornerShape(10.dp)
+    val tap = 48.dp
+    const val fadeMillis = 140
     val colors: PriceFinderColors
         @Composable get() = LocalPriceFinderColors.current
-
-    @Composable
-    fun hue(category: Category): CategoryHue =
-        category.ramp().let { if (LocalDarkTheme.current) it.dark else it.light }
 }
 
 @Composable
@@ -140,33 +104,27 @@ fun PriceFinderTheme(
 ) {
     val palette = if (darkTheme) DarkColors else LightColors
 
-    val scheme = if (darkTheme) {
-        darkColorScheme(
-            primary = palette.accent,
-            onPrimary = palette.onAccent,
-            background = palette.paper,
-            onBackground = palette.ink,
-            surface = palette.surface,
-            onSurface = palette.ink,
-            surfaceVariant = palette.surface2,
-            onSurfaceVariant = palette.ink2,
-            outline = palette.line2,
-            error = palette.critical
-        )
-    } else {
-        lightColorScheme(
-            primary = palette.accent,
-            onPrimary = palette.onAccent,
-            background = palette.paper,
-            onBackground = palette.ink,
-            surface = palette.surface,
-            onSurface = palette.ink,
-            surfaceVariant = palette.surface2,
-            onSurfaceVariant = palette.ink2,
-            outline = palette.line2,
-            error = palette.critical
-        )
-    }
+    val defaults = if (darkTheme) darkColorScheme() else lightColorScheme()
+    val scheme = defaults.copy(
+        primary = palette.accent,
+        onPrimary = palette.onAccent,
+        primaryContainer = palette.accentSoft,
+        onPrimaryContainer = palette.accent,
+        secondary = palette.accent,
+        secondaryContainer = palette.accentSoft,
+        onSecondaryContainer = palette.accent,
+        surfaceTint = palette.surface,
+        surfaceContainer = palette.surface,
+        surfaceContainerHigh = palette.surface2,
+        background = palette.paper,
+        onBackground = palette.ink,
+        surface = palette.surface,
+        onSurface = palette.ink,
+        surfaceVariant = palette.surface2,
+        onSurfaceVariant = palette.ink2,
+        outline = palette.line2,
+        error = palette.critical
+    )
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -177,12 +135,12 @@ fun PriceFinderTheme(
     }
 
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalPriceFinderColors provides palette,
-        LocalDarkTheme provides darkTheme
+        LocalPriceFinderColors provides palette
     ) {
         MaterialTheme(
             colorScheme = scheme,
             typography = PriceFinderTypography,
+            shapes = Shapes(small = PF.chip, medium = PF.shape),
             content = content
         )
     }

@@ -1,47 +1,41 @@
 package com.pricefinder.app.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocalOffer
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LocalOffer
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.pricefinder.app.ui.screens.BrowseScreen
-import com.pricefinder.app.ui.screens.DealsScreen
-import com.pricefinder.app.ui.screens.DetailScreen
-import com.pricefinder.app.ui.screens.HomeScreen
-import com.pricefinder.app.ui.screens.ProductScreen
+import com.pricefinder.app.data.PriceRepository
+import com.pricefinder.app.model.Category
+import com.pricefinder.app.model.Offer
+import com.pricefinder.app.model.Stock
+import com.pricefinder.app.ui.components.money
+import com.pricefinder.app.ui.screens.*
 import com.pricefinder.app.ui.theme.PF
 import kotlinx.coroutines.launch
 
-private data class TabItem(val tab: Tab, val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
-
+private data class TabItem(val tab: Tab, val icon: ImageVector, val selectedIcon: ImageVector)
 private val tabItems = listOf(
-    TabItem(Tab.Home, "Home", Icons.Outlined.Home, Icons.Filled.Home),
-    TabItem(Tab.Browse, "Browse", Icons.Outlined.GridView, Icons.Filled.GridView),
-    TabItem(Tab.Deals, "Deals", Icons.Outlined.LocalOffer, Icons.Filled.LocalOffer)
+    TabItem(Tab.Home, Icons.Outlined.Home, Icons.Filled.Home),
+    TabItem(Tab.Browse, Icons.Outlined.GridView, Icons.Filled.GridView),
+    TabItem(Tab.Deals, Icons.Outlined.LocalOffer, Icons.Filled.LocalOffer),
+    TabItem(Tab.Saved, Icons.Outlined.BookmarkBorder, Icons.Filled.Bookmark)
 )
 
 @Composable
@@ -50,43 +44,70 @@ fun PriceFinderApp(viewModel: PriceFinderViewModel = viewModel()) {
     val colors = PF.colors
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
+    val home = rememberLazyListState()
+    val browse = rememberLazyListState()
+    val deals = rememberLazyListState()
+    val saved = rememberLazyListState()
+    val pages = rememberSaveableStateHolder()
+    var offer by remember { mutableStateOf<Offer?>(null) }
 
-    val homeList = rememberLazyListState()
-    val browseList = rememberLazyListState()
-    val dealsList = rememberLazyListState()
+    if (!state.ready) {
+        Surface(Modifier.fillMaxSize(), color = colors.paper) {
+            Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        }
+        return
+    }
 
-    fun say(message: String) {
+    fun toggle(id: String) {
+        val remove = id in viewModel.state.saved
+        viewModel.setSaved(id, !remove)
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showSnackbar(message, duration = SnackbarDuration.Short)
+            val result = snackbar.showSnackbar(
+                if (remove) "Removed from Saved" else "Saved on this device",
+                actionLabel = if (remove) "Undo" else null, duration = SnackbarDuration.Short
+            )
+            if (result == SnackbarResult.ActionPerformed) viewModel.setSaved(id, true)
         }
     }
 
-    val onVisitStore: (String) -> Unit = { store -> say("Demo mode — this opens the $store product page.") }
-    val onSaved = { say("Saved products live here in the full app.") }
-
-    BackHandler(enabled = state.screen != Screen.Tabs || state.tab != Tab.Home) {
-        viewModel.back()
+    fun openBrowse(category: Category? = null, focus: Boolean = false) {
+        browse.requestScrollToItem(0)
+        viewModel.openBrowse(category, focus)
     }
 
+    fun goBack() {
+        if (state.screen != Screen.Tabs) pages.removeState(state.screen.name)
+        viewModel.back()
+    }
+    BackHandler(enabled = state.screen != Screen.Tabs || state.tab != Tab.Home) { goBack() }
     Scaffold(
         containerColor = colors.paper,
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (state.screen == Screen.Tabs) {
-                NavigationBar(containerColor = colors.surface) {
+                NavigationBar(containerColor = colors.surface, tonalElevation = 0.dp) {
                     tabItems.forEach { item ->
                         val selected = state.tab == item.tab
                         NavigationBarItem(
                             selected = selected,
-                            onClick = { viewModel.selectTab(item.tab) },
-                            icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { Text(item.label) },
+                            onClick = {
+                                if (selected) scope.launch {
+                                    when (item.tab) {
+                                        Tab.Home -> home
+                                        Tab.Browse -> browse
+                                        Tab.Deals -> deals
+                                        Tab.Saved -> saved
+                                    }.animateScrollToItem(0)
+                                } else viewModel.selectTab(item.tab)
+                            },
+                            icon = { Icon(if (selected) item.selectedIcon else item.icon, null) },
+                            label = { Text(item.tab.name) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = colors.ink,
-                                selectedTextColor = colors.ink,
-                                indicatorColor = colors.accentSoft,
-                                unselectedIconColor = colors.ink3,
+                                selectedIconColor = colors.accent, selectedTextColor = colors.accent,
+                                indicatorColor = colors.accentSoft, unselectedIconColor = colors.ink3,
                                 unselectedTextColor = colors.ink3
                             )
                         )
@@ -94,75 +115,84 @@ fun PriceFinderApp(viewModel: PriceFinderViewModel = viewModel()) {
                 }
             }
         }
-    ) { innerPadding ->
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(colors.paper)
-                .padding(innerPadding)
-        ) {
-            when (state.screen) {
-                Screen.Tabs -> when (state.tab) {
-                    Tab.Home -> HomeScreen(
-                        listState = homeList,
-                        onSearch = { viewModel.openBrowse(focusSearch = true) },
-                        onCategory = { viewModel.openBrowse(category = it) },
-                        onAllCategories = { viewModel.openBrowse() },
-                        onOpenProduct = viewModel::openProduct,
-                        onMoreDeals = { viewModel.selectTab(Tab.Deals) },
-                        onSaved = onSaved
-                    )
-
-                    Tab.Browse -> BrowseScreen(
-                        listState = browseList,
-                        query = state.query,
-                        category = state.category,
-                        brand = state.brand,
-                        products = viewModel.visibleProducts,
-                        focusSearch = state.focusSearch,
-                        onSearchFocused = viewModel::searchFocused,
-                        onQueryChange = viewModel::setQuery,
-                        onCategory = viewModel::selectCategory,
-                        onBrand = viewModel::selectBrand,
-                        onReset = viewModel::resetBrowsing,
-                        onOpenProduct = viewModel::openProduct
-                    )
-
-                    Tab.Deals -> DealsScreen(
-                        listState = dealsList,
-                        deals = viewModel.deals,
-                        category = state.dealsCategory,
-                        onCategory = viewModel::selectDealsCategory,
-                        onOpenProduct = viewModel::openProduct
-                    )
+    ) { padding ->
+        val destination = if (state.screen == Screen.Tabs) state.tab.name else state.screen.name
+        val opacity = remember(destination) { Animatable(0.8f) }
+        LaunchedEffect(destination) { opacity.animateTo(1f, tween(PF.fadeMillis)) }
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
+            contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = 720.dp).fillMaxSize().graphicsLayer { alpha = opacity.value }) {
+                pages.SaveableStateProvider(destination) {
+                    if (state.screen == Screen.Tabs) {
+                        when (state.tab) {
+                            Tab.Home -> HomeScreen(home, { openBrowse(focus = true) }, { openBrowse(it) },
+                                { openBrowse() }, viewModel::openProduct, { viewModel.selectTab(Tab.Deals) },
+                                state.sizes)
+                            Tab.Browse -> BrowseScreen(
+                                listState = browse, query = state.query, category = state.category,
+                                brand = state.brand, size = state.browseSize,
+                                sizes = PriceRepository.sizes(state.category),
+                                results = remember(state.query, state.category, state.brand, state.browseSize) {
+                                    PriceRepository.results(state.query, state.category, state.brand, state.browseSize)
+                                },
+                                focusSearch = state.focusSearch, onSearchFocused = viewModel::searchFocused,
+                                onQueryChange = viewModel::setQuery, onCategory = viewModel::selectCategory,
+                                onBrand = viewModel::selectBrand, onSize = viewModel::setBrowseSize,
+                                onReset = viewModel::resetBrowsing, onOpenProduct = viewModel::openProduct
+                            )
+                            Tab.Deals -> DealsScreen(
+                                listState = deals, deals = remember(state.dealsCategory) {
+                                    PriceRepository.deals(state.dealsCategory)
+                                }, category = state.dealsCategory, onCategory = viewModel::selectDealsCategory,
+                                onOpenProduct = viewModel::openProduct
+                            )
+                            Tab.Saved -> SavedScreen(saved, remember(state.saved) {
+                                PriceRepository.results("", null, null, null).filter { it.product.id in state.saved }
+                            }, viewModel::openProduct, ::toggle, { openBrowse() })
+                        }
+                    } else {
+                        val product = requireNotNull(PriceRepository.findProduct(state.productId))
+                        val ranking = remember(product.id, state.filters) {
+                            PriceRepository.rank(product, state.filters, false)
+                        }
+                        val isSaved = product.id in state.saved
+                        val onBack = ::goBack
+                        if (state.screen == Screen.Product) {
+                            ProductScreen(
+                                product, PriceRepository.facets(product), state.filters, ranking,
+                                ranking.unavailable.size, !state.inStockOnly, isSaved, onBack,
+                                { toggle(product.id) }, viewModel::setModel, viewModel::setSize,
+                                viewModel::setColor, viewModel::clearFilters, viewModel::toggleSoldOut,
+                                viewModel::openBreakdown, { offer = it }
+                            )
+                        } else {
+                            DetailScreen(product, ranking, isSaved, onBack, { toggle(product.id) }, { offer = it })
+                        }
+                    }
                 }
-
-                Screen.Product -> ProductScreen(
-                    product = viewModel.product,
-                    facets = viewModel.facets,
-                    filters = state.filters,
-                    ranking = viewModel.ranking,
-                    soldOutCount = viewModel.soldOutCount,
-                    showingSoldOut = !state.inStockOnly,
-                    onBack = { viewModel.back() },
-                    onSaved = onSaved,
-                    onModel = viewModel::setModel,
-                    onSize = viewModel::setSize,
-                    onColor = viewModel::setColor,
-                    onClearFilters = viewModel::clearFilters,
-                    onToggleSoldOut = viewModel::toggleSoldOut,
-                    onBreakdown = viewModel::openBreakdown,
-                    onVisitStore = onVisitStore
-                )
-
-                Screen.Breakdown -> DetailScreen(
-                    product = viewModel.product,
-                    ranking = viewModel.ranking,
-                    onBack = { viewModel.back() },
-                    onAlert = { say("Price alerts would notify you on a drop.") },
-                    onVisitStore = onVisitStore
-                )
             }
         }
+    }
+
+    offer?.let { selected ->
+        AlertDialog(
+            onDismissRequest = { offer = null },
+            title = { Text(selected.store) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(PF.gap)) {
+                    Text(money(selected.price), style = MaterialTheme.typography.headlineLarge, color = colors.accent)
+                    Text(listOf(selected.model, selected.color, selected.size).joinToString(" · "))
+                    Text(when (selected.stock) {
+                        Stock.IN -> "In stock"
+                        Stock.LOW -> selected.note.ifBlank { "Low stock" }
+                        Stock.OUT -> "Sold out"
+                    })
+                    Text(selected.shipping)
+                    Text("Demo offer. Prices and stock are simulated. Purchases are unavailable.",
+                        style = MaterialTheme.typography.bodyMedium)
+                }
+            },
+            confirmButton = { TextButton(onClick = { offer = null }) { Text("Done") } }
+        )
     }
 }

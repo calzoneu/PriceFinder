@@ -1,61 +1,22 @@
 package com.pricefinder.app.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.SubcomposeAsyncImage
-import com.pricefinder.app.data.Stores
-import com.pricefinder.app.model.Category
-import com.pricefinder.app.model.Offer
+import coil.compose.AsyncImage
 import com.pricefinder.app.model.Product
-import com.pricefinder.app.model.Stock
-import com.pricefinder.app.ui.theme.MonoMedium
 import com.pricefinder.app.ui.theme.PF
 import java.util.Locale
 
 fun money(value: Double): String = "€" + String.format(Locale.GERMANY, "%,.2f", value)
-
-@Composable
-fun StoreBadge(store: String, size: Dp = 38.dp) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .background(Color(Stores[store].badge), RoundedCornerShape(size / 3f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = Stores.initials(store),
-            color = Color.White,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = (size.value * 0.34f).sp,
-            letterSpacing = (-0.3).sp
-        )
-    }
-}
 
 @Composable
 fun DiscountPill(percent: Int, small: Boolean = false) {
@@ -73,250 +34,24 @@ fun DiscountPill(percent: Int, small: Boolean = false) {
 }
 
 @Composable
-fun SectionTitle(
-    title: String,
+fun ProductPhoto(
+    product: Product,
     modifier: Modifier = Modifier,
-    action: String? = null,
-    onAction: () -> Unit = {}
+    onFailure: () -> Unit = {}
 ) {
-    val colors = PF.colors
-    Row(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            title,
-            color = colors.ink,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        if (action != null) {
-            Text(
-                action,
-                color = colors.ink2,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.clickable(onClick = onAction).padding(vertical = 4.dp)
-            )
-        }
-    }
-}
-
-@Composable
-fun IconCircle(
-    icon: ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    background: Color = PF.colors.surface,
-    tint: Color = PF.colors.ink
-) {
-    Box(
-        modifier = Modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(background)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(icon, contentDescription = contentDescription, tint = tint, modifier = Modifier.size(20.dp))
-    }
-}
-
-@Composable
-fun ProductTile(product: Product, size: Dp = 52.dp) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .background(PF.hue(product.category).container, RoundedCornerShape(size / 3.2f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(product.emoji, fontSize = (size.value * 0.48f).sp)
-    }
-}
-
-@Composable
-fun ProductPhoto(product: Product, modifier: Modifier = Modifier, emojiSize: Dp = 96.dp) {
-    val emoji: @Composable () -> Unit = {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(product.emoji, fontSize = emojiSize.value.sp)
-        }
-    }
     val image = product.image
+    var loaded by remember(image) { mutableStateOf(false) }
     Box(modifier) {
-        if (image == null) {
-            emoji()
-        } else {
-            SubcomposeAsyncImage(
-                model = image.url,
-                contentDescription = product.name,
-                contentScale = ContentScale.Crop,
-                loading = { emoji() },
-                error = { emoji() },
+        if (!loaded) CategoryArt(product.category, Modifier.fillMaxSize().padding(5.dp))
+        if (image != null) {
+            AsyncImage(
+                model = image.url, contentDescription = product.name,
+                contentScale = ContentScale.Fit,
+                onSuccess = { loaded = true },
+                onError = { loaded = false; onFailure() },
                 modifier = Modifier.fillMaxSize()
             )
         }
-    }
-}
-
-@Composable
-fun CategoryChip(category: Category, selected: Boolean, onClick: () -> Unit) {
-    val hue = PF.hue(category)
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(if (selected) hue.content else hue.container)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Text(category.icon, fontSize = 14.sp)
-        Text(
-            category.label,
-            color = if (selected) hue.container else hue.onContainer,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1
-        )
-    }
-}
-
-@Composable
-fun PfChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val colors = PF.colors
-    Text(
-        text = label,
-        color = if (selected) colors.onAccent else colors.ink2,
-        fontSize = 13.sp,
-        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-        maxLines = 1,
-        modifier = modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(if (selected) colors.accent else colors.surface)
-            .border(1.dp, if (selected) colors.accent else colors.line, RoundedCornerShape(999.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp)
-    )
-}
-
-@Composable
-fun ProductCard(
-    product: Product,
-    subtitle: String,
-    price: Double,
-    onClick: () -> Unit,
-    was: Double? = null,
-    discount: Int = 0
-) {
-    val colors = PF.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.surface)
-            .clickable(onClick = onClick)
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        ProductTile(product)
-        Column(Modifier.weight(1f)) {
-            Text(
-                product.name,
-                color = colors.ink,
-                fontSize = 14.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                lineHeight = 18.sp
-            )
-            Text(
-                subtitle,
-                color = colors.ink3,
-                fontSize = 12.5.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(money(price), style = MonoMedium, color = colors.ink, fontSize = 15.sp)
-            if (discount > 0) {
-                DiscountPill(discount, small = true)
-            } else if (was != null) {
-                Text(money(was), color = colors.ink3, fontSize = 11.5.sp)
-            }
-        }
-    }
-}
-
-@Composable
-fun StoreRow(
-    offer: Offer,
-    referencePrice: Double,
-    dimmed: Boolean = false,
-    onClick: () -> Unit
-) {
-    val colors = PF.colors
-    val delta = offer.price - referencePrice
-    val (note, noteColor) = when (offer.stock) {
-        Stock.OUT -> "Sold out" to colors.critical
-        Stock.LOW -> offer.note.ifBlank { "Low stock" } to colors.warn
-        Stock.IN -> offer.shipping to colors.ink3
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(colors.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        StoreBadge(offer.store)
-        Column(Modifier.weight(1f)) {
-            Text(
-                offer.store,
-                color = if (dimmed) colors.ink3 else colors.ink,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(note, color = noteColor, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(money(offer.price), style = MonoMedium, color = if (dimmed) colors.ink3 else colors.ink, fontSize = 15.sp)
-            if (!dimmed && delta > 0.005) {
-                Text("+${money(delta)}", color = colors.ink3, fontSize = 11.5.sp)
-            }
-        }
-    }
-}
-
-@Composable
-fun GhostButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = PF.colors
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(999.dp))
-            .border(1.dp, colors.line2, RoundedCornerShape(999.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp),
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Text(label, color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

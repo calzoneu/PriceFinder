@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pricefinder.app.RankingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-25T19:07:17" hostname="DESKTOP-N9NKI8J" time="0.014">
+  <properties/>
+  <testcase name="discount is only shown when there is a real markdown" classname="com.pricefinder.app.RankingTest" time="0.003"/>
+  <testcase name="filter options only offer values a real listing uses" classname="com.pricefinder.app.RankingTest" time="0.003"/>
+  <testcase name="winner is the cheapest buyable matching offer" classname="com.pricefinder.app.RankingTest" time="0.003"/>
+  <testcase name="offers are reproducible across runs" classname="com.pricefinder.app.RankingTest" time="0.001"/>
+  <testcase name="every product opens with a comparable set of offers" classname="com.pricefinder.app.RankingTest" time="0.002"/>
+  <testcase name="saving is measured against the priciest matching store" classname="com.pricefinder.app.RankingTest" time="0.0"/>
+  <testcase name="filters actually narrow the result" classname="com.pricefinder.app.RankingTest" time="0.0"/>
+  <testcase name="sold out listings can never win" classname="com.pricefinder.app.RankingTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

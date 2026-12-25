@@ -1,39 +1,49 @@
 package com.pricefinder.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -41,11 +51,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pricefinder.app.model.Facets
@@ -55,16 +70,12 @@ import com.pricefinder.app.model.Product
 import com.pricefinder.app.model.Ranking
 import com.pricefinder.app.model.Stock
 import com.pricefinder.app.ui.components.DiscountPill
-import com.pricefinder.app.ui.components.GhostButton
-import com.pricefinder.app.ui.components.IconCircle
 import com.pricefinder.app.ui.components.ProductPhoto
-import com.pricefinder.app.ui.components.StoreBadge
-import com.pricefinder.app.ui.components.StoreRow
 import com.pricefinder.app.ui.components.money
 import com.pricefinder.app.ui.components.swatchFor
-import com.pricefinder.app.ui.theme.MonoLarge
-import com.pricefinder.app.ui.theme.MonoMedium
 import com.pricefinder.app.ui.theme.PF
+
+internal val OfferShape = PF.shape
 
 @Composable
 fun ProductScreen(
@@ -74,6 +85,7 @@ fun ProductScreen(
     ranking: Ranking,
     soldOutCount: Int,
     showingSoldOut: Boolean,
+    isSaved: Boolean,
     onBack: () -> Unit,
     onSaved: () -> Unit,
     onModel: (String?) -> Unit,
@@ -82,198 +94,244 @@ fun ProductScreen(
     onClearFilters: () -> Unit,
     onToggleSoldOut: () -> Unit,
     onBreakdown: () -> Unit,
-    onVisitStore: (String) -> Unit
+    onVisitStore: (Offer) -> Unit
 ) {
-    val colors = PF.colors
     val best = ranking.best
+    val others = ranking.live.drop(1)
 
-    Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f)) {
-            item { Header(product, onBack, onSaved) }
-
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        OfferToolbar("Compare prices", isSaved, onBack, onSaved)
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item { ProductIntro(product) }
             item {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(top = 16.dp)
-                ) {
-                    if (!product.isOneSize) {
-                        item { VariantPicker(filters.size?.let { "Size $it" }, "Any size", facets.sizes, false, filters.size, onSize) }
-                    }
-                    item { VariantPicker(filters.color, "Any colour", facets.colors, true, filters.color, onColor) }
-                    item { VariantPicker(filters.model, "Any model", facets.models, false, filters.model, onModel) }
-                }
+                VariantFilters(
+                    product, facets, filters, onModel, onColor, onSize, onClearFilters
+                )
             }
-
             if (best == null) {
-                item { NoMatches(product, onClearFilters) }
+                item { NoMatches(filters.activeCount > 0, onClearFilters) }
             } else {
-                item { BestPriceCard(best, ranking) }
-
-                val others = ranking.live.drop(1)
+                item { BestPriceCard(best, ranking.saving, onVisitStore) }
                 if (others.isNotEmpty()) {
-                    item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                "${others.size} other store${if (others.size == 1) "" else "s"}",
-                                color = colors.ink,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text("Cheapest first", color = colors.ink3, fontSize = 13.sp)
-                        }
-                    }
+                    item { OfferSection("Other offers", "${others.size} · Lowest price first") }
                     items(others) { offer ->
-                        Box(Modifier.padding(vertical = 4.dp)) {
-                            StoreRow(offer, best.price) { onVisitStore(offer.store) }
-                        }
+                        ComparedOffer(offer, best.price) { onVisitStore(offer) }
                     }
                 }
             }
 
             if (showingSoldOut && ranking.unavailable.isNotEmpty()) {
-                item {
-                    Text(
-                        "Sold out",
-                        color = colors.ink,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 10.dp)
-                    )
-                }
+                item { OfferSection("Sold out", "${ranking.unavailable.size} offers") }
                 items(ranking.unavailable) { offer ->
-                    Box(Modifier.padding(vertical = 4.dp)) {
-                        StoreRow(offer, offer.price, dimmed = true) { onVisitStore(offer.store) }
-                    }
+                    ComparedOffer(offer, referencePrice = null) { onVisitStore(offer) }
                 }
             }
 
             if (soldOutCount > 0) {
                 item {
-                    Text(
-                        if (showingSoldOut) "Hide sold-out stores"
-                        else "Show $soldOutCount sold-out store${if (soldOutCount == 1) "" else "s"}",
-                        color = colors.ink2,
-                        fontSize = 13.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(onClick = onToggleSoldOut)
-                            .padding(vertical = 16.dp),
-                        textAlign = TextAlign.Center
-                    )
+                    TextButton(
+                        onClick = onToggleSoldOut,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap)
+                    ) {
+                        Text(
+                            if (showingSoldOut) "Hide sold-out offers"
+                            else "Show $soldOutCount sold-out ${if (soldOutCount == 1) "offer" else "offers"}"
+                        )
+                    }
                 }
             }
 
-            if (best != null) {
-                item { GhostButton("See price breakdown", onBreakdown, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) }
-            }
-            item { Spacer(Modifier.height(20.dp)) }
         }
-
-        if (best != null) BottomBar(best, onVisitStore)
+        if (best != null || soldOutCount > 0) {
+            Surface(color = PF.colors.surface, shadowElevation = 3.dp) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    if (best != null) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Lowest · Demo", style = MaterialTheme.typography.bodySmall, color = PF.colors.ink2)
+                            Text(money(best.price), style = MaterialTheme.typography.titleMedium, color = PF.colors.accent)
+                        }
+                    }
+                    Button(onClick = onBreakdown, shape = PF.shape,
+                        modifier = Modifier.weight(1.5f).heightIn(min = PF.tap),
+                        contentPadding = PaddingValues(8.dp)) {
+                        Text("See price breakdown")
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun Header(product: Product, onBack: () -> Unit, onSaved: () -> Unit) {
-    val hue = PF.hue(product.category)
+internal fun OfferToolbar(
+    title: String,
+    isSaved: Boolean,
+    onBack: () -> Unit,
+    onSaved: () -> Unit
+) {
     val colors = PF.colors
-    val uriHandler = LocalUriHandler.current
-    val image = product.image
-
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .background(hue.container, RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
-            .padding(bottom = 20.dp)
+    Row(
+        modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            IconCircle(Icons.AutoMirrored.Outlined.ArrowBack, "Back", onBack, background = colors.surface.copy(alpha = 0.6f), tint = hue.onContainer)
-            Spacer(Modifier.weight(1f))
-            IconCircle(Icons.Outlined.BookmarkBorder, "Save", onSaved, background = colors.surface.copy(alpha = 0.6f), tint = hue.onContainer)
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = colors.ink)
         }
-
-        ProductPhoto(
-            product = product,
-            modifier = Modifier
-                .padding(horizontal = 20.dp)
-                .fillMaxWidth()
-                .aspectRatio(if (image != null) 4f / 3f else 2.2f)
-                .clip(RoundedCornerShape(24.dp))
-                .background(if (image != null) colors.surface else Color.Transparent)
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.ink,
+            modifier = Modifier.weight(1f).padding(horizontal = 8.dp).semantics { heading() }
         )
-        if (image != null) {
-            Text(
-                "Photo: ${image.credit}",
-                color = hue.content,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .padding(horizontal = 20.dp)
-                    .clickable { uriHandler.openUri(image.source) }
-                    .padding(top = 6.dp)
+        IconToggleButton(
+            checked = isSaved,
+            onCheckedChange = { onSaved() },
+            modifier = Modifier.size(48.dp)
+        ) {
+            Icon(
+                if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                contentDescription = if (isSaved) "Remove from saved products" else "Save product",
+                tint = if (isSaved) colors.accent else colors.ink
             )
         }
+    }
+}
 
+@Composable
+private fun ProductIntro(product: Product) {
+    val colors = PF.colors
+    val uriHandler = LocalUriHandler.current
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             "${product.brand} · ${product.category.label}",
-            color = hue.content,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp)
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.ink2
         )
         Text(
             product.name,
+            color = colors.ink,
             style = MaterialTheme.typography.headlineMedium,
-            color = hue.onContainer,
-            modifier = Modifier.padding(horizontal = 20.dp)
+            modifier = Modifier.semantics { heading() }
         )
+        product.image?.let { image ->
+            var linkError by remember { mutableStateOf(false) }
+            var failed by remember(image) { mutableStateOf(false) }
+            var attempt by remember(image) { mutableIntStateOf(0) }
+            key(attempt) {
+                ProductPhoto(
+                    product = product,
+                    modifier = Modifier
+                        .padding(top = 4.dp)
+                        .fillMaxWidth()
+                        .heightIn(max = 154.dp).aspectRatio(2.5f)
+                        .clip(OfferShape)
+                        .background(colors.surface2),
+                    onFailure = { failed = true }
+                )
+            }
+            if (failed) {
+                TextButton(onClick = { failed = false; attempt++ }) {
+                    Text("Photo unavailable · Retry")
+                }
+            } else TextButton(
+                onClick = {
+                    try {
+                        uriHandler.openUri(image.source)
+                    } catch (_: IllegalArgumentException) {
+                        linkError = true
+                    }
+                },
+                modifier = Modifier.heightIn(min = PF.tap),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+            ) {
+                Text("Example photo · ${image.credit}", style = MaterialTheme.typography.bodySmall)
+            }
+            if (linkError) Text("No browser available to open photo credits.", color = colors.critical)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun VariantFilters(
+    product: Product,
+    facets: Facets,
+    filters: Filters,
+    onModel: (String?) -> Unit,
+    onColor: (String?) -> Unit,
+    onSize: (String?) -> Unit,
+    onClear: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OfferSection("Options")
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            VariantPicker("Model", facets.models, filters.model, onPick = onModel)
+            VariantPicker("Colour", facets.colors, filters.color, swatches = true, onPick = onColor)
+            if (!product.isOneSize) {
+                VariantPicker("Size", facets.sizes, filters.size, onPick = onSize)
+            }
+            if (filters.activeCount > 0) {
+                TextButton(onClick = onClear, modifier = Modifier.heightIn(min = PF.tap)) {
+                    Text("Clear options")
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun VariantPicker(
-    label: String?,
-    anyLabel: String,
+    name: String,
     options: List<String>,
-    swatches: Boolean,
     selected: String?,
+    swatches: Boolean = false,
     onPick: (String?) -> Unit
 ) {
     val colors = PF.colors
     var open by remember { mutableStateOf(false) }
     Box {
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(999.dp))
-                .background(colors.surface)
-                .border(1.dp, if (selected != null) colors.ink3 else colors.line, RoundedCornerShape(999.dp))
-                .clickable { open = true }
-                .padding(start = 14.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        OutlinedButton(
+            onClick = { open = true },
+            modifier = Modifier.heightIn(min = PF.tap).semantics {
+                stateDescription = if (open) "Expanded" else "Collapsed"
+            },
+            shape = OfferShape,
+            border = BorderStroke(1.dp, if (selected != null) colors.accent else colors.line2),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = if (selected != null) colors.accentSoft else colors.surface,
+                contentColor = if (selected != null) colors.accent else colors.ink
+            ),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
         ) {
-            if (swatches && selected != null) {
-                Box(Modifier.size(12.dp).background(swatchFor(selected), CircleShape).border(1.dp, colors.line2, CircleShape))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (selected != null) {
+                    Icon(Icons.Outlined.Check, null, modifier = Modifier.size(16.dp))
+                }
+                Text(if (selected != null) "$name: $selected" else "Any ${name.lowercase()}", Modifier.weight(1f, fill = false))
+                Icon(Icons.Outlined.KeyboardArrowDown, null, modifier = Modifier.size(20.dp))
             }
-            Text(label ?: anyLabel, color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(18.dp))
         }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            containerColor = colors.surface
-        ) {
-            PickerItem(anyLabel, selected == null, null) { onPick(null); open = false }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surface) {
+            PickerItem("Any ${name.lowercase()}", selected == null) {
+                open = false
+                onPick(null)
+            }
             options.forEach { value ->
                 PickerItem(value, selected == value, if (swatches) swatchFor(value) else null) {
-                    onPick(value); open = false
+                    open = false
+                    onPick(value)
                 }
             }
         }
@@ -281,140 +339,202 @@ private fun VariantPicker(
 }
 
 @Composable
-private fun PickerItem(text: String, checked: Boolean, swatch: Color?, onClick: () -> Unit) {
+private fun PickerItem(text: String, checked: Boolean, swatch: Color? = null, onClick: () -> Unit) {
     val colors = PF.colors
     DropdownMenuItem(
-        text = { Text(text, color = colors.ink, fontWeight = if (checked) FontWeight.Bold else FontWeight.Normal) },
+        text = { Text(text, color = colors.ink) },
         onClick = onClick,
-        leadingIcon = swatch?.let {
-            { Box(Modifier.size(16.dp).background(it, CircleShape).border(1.dp, colors.line2, CircleShape)) }
+        modifier = Modifier.semantics { stateDescription = if (checked) "Selected" else "Not selected" },
+        leadingIcon = swatch?.let { colour ->
+            { Surface(modifier = Modifier.size(16.dp), shape = CircleShape, color = colour, border = BorderStroke(1.dp, colors.line2)) {} }
         },
         trailingIcon = if (checked) {
-            { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.good) }
+            { Icon(Icons.Outlined.Check, null, tint = colors.accent) }
         } else null
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BestPriceCard(best: Offer, ranking: Ranking) {
+private fun BestPriceCard(best: Offer, saving: Double, onVisitStore: (Offer) -> Unit) {
     val colors = PF.colors
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp)
-            .clip(RoundedCornerShape(28.dp))
-            .background(colors.goodSoft)
-            .padding(18.dp)
+    Surface(
+        shape = OfferShape,
+        color = colors.accentSoft,
+        border = BorderStroke(1.dp, colors.line2),
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Lowest available price", style = MaterialTheme.typography.titleSmall, color = colors.accent)
             Text(
-                "Best price",
-                color = colors.surface,
-                fontSize = 12.sp,
+                money(best.price),
+                fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(colors.good)
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                color = colors.ink,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
             )
-            Spacer(Modifier.weight(1f))
-            if (ranking.saving > 0.005) {
-                Text("Save ${money(ranking.saving)} vs highest", color = colors.good, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+            Text(best.store, style = MaterialTheme.typography.titleMedium, color = colors.ink)
+            Text(best.variantLabel(), style = MaterialTheme.typography.bodyMedium, color = colors.ink2)
+            Text(best.shipping, style = MaterialTheme.typography.bodyMedium, color = colors.ink2)
+            if (best.stock == Stock.LOW) {
+                Text(best.note.ifBlank { "Low stock" }, style = MaterialTheme.typography.bodyMedium, color = colors.warn)
             }
-        }
-        Spacer(Modifier.height(14.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(money(best.price), style = MonoLarge, color = colors.ink)
+            best.was?.takeIf { it > best.price }?.let { previous ->
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        money(previous),
+                        color = colors.ink2,
+                        style = MaterialTheme.typography.bodySmall,
+                        textDecoration = TextDecoration.LineThrough
+                    )
+                    DiscountPill(best.discountPercent)
+                }
+            }
+            if (saving > 0.005) {
                 Text(
-                    "${best.store} · ${best.shipping}",
-                    color = colors.good,
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    "${money(saving)} less than the highest available price",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.accent
                 )
             }
-            StoreBadge(best.store, size = 48.dp)
+            OutlinedButton(
+                onClick = { onVisitStore(best) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap),
+                shape = OfferShape,
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.surface, contentColor = colors.accent)
+            ) {
+                Text("Offer details")
+            }
+            DemoPricing()
         }
-        if (best.was != null || best.stock == Stock.LOW) {
-            Spacer(Modifier.height(10.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                best.was?.let {
-                    Text(
-                        money(it),
-                        style = MonoMedium.copy(textDecoration = TextDecoration.LineThrough),
-                        color = colors.ink3,
-                        fontSize = 13.sp
-                    )
-                    DiscountPill(best.discountPercent, small = true)
+    }
+}
+
+@Composable
+internal fun ComparedOffer(
+    offer: Offer,
+    referencePrice: Double?,
+    isLowest: Boolean = false,
+    onClick: () -> Unit
+) {
+    val colors = PF.colors
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = OfferShape,
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.line)
+    ) {
+        BoxWithConstraints(
+            Modifier.clickable(role = Role.Button, onClickLabel = "View offer details", onClick = onClick)
+                .padding(horizontal = 14.dp, vertical = 12.dp)
+        ) {
+            val stack = maxWidth / LocalDensity.current.fontScale < 220.dp
+            val listing: @Composable () -> Unit = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(offer.store, style = MaterialTheme.typography.titleSmall, color = colors.ink)
+                    Text(offer.variantLabel(), style = MaterialTheme.typography.bodyMedium, color = colors.ink2)
+                    when (offer.stock) {
+                        Stock.IN -> Text(offer.shipping, style = MaterialTheme.typography.bodySmall, color = colors.ink2)
+                        Stock.LOW -> Text(offer.note.ifBlank { "Low stock" }, style = MaterialTheme.typography.bodySmall, color = colors.warn)
+                        Stock.OUT -> Text("Sold out", style = MaterialTheme.typography.bodySmall, color = colors.critical)
+                    }
                 }
-                if (best.stock == Stock.LOW) {
-                    Text(best.note.ifBlank { "Low stock" }, color = colors.warn, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+            }
+            val amount: @Composable () -> Unit = {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalAlignment = if (stack) Alignment.Start else Alignment.End
+                ) {
+                    Text(money(offer.price), style = MaterialTheme.typography.titleMedium, color = colors.ink)
+                    val difference = referencePrice?.let { offer.price - it }
+                    if (isLowest || difference != null && difference > 0.005) {
+                        Text(
+                            if (isLowest) "Lowest price" else "+${money(requireNotNull(difference))}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (isLowest) colors.accent else colors.ink2
+                        )
+                    }
+                }
+            }
+            if (stack) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listing()
+                    amount()
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(Modifier.weight(1f)) { listing() }
+                    amount()
                 }
             }
         }
     }
 }
 
+private fun Offer.variantLabel(): String = "$model · $color · ${if (size == "One size") size else "Size $size"}"
+
 @Composable
-private fun BottomBar(best: Offer, onVisitStore: (String) -> Unit) {
+internal fun OfferSection(title: String, caption: String? = null) {
     val colors = PF.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colors.surface)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text("Lowest price", color = colors.ink3, fontSize = 12.sp)
-            Text(money(best.price), style = MonoMedium, color = colors.ink)
-        }
-        Row(
-            modifier = Modifier
-                .widthIn(max = 230.dp)
-                .clip(RoundedCornerShape(999.dp))
-                .background(colors.accent)
-                .clickable { onVisitStore(best.store) }
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                "Go to ${best.store}",
-                color = colors.onAccent,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
-            )
-            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = colors.onAccent, modifier = Modifier.size(18.dp))
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            title,
+            color = colors.ink,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() }
+        )
+        caption?.let { Text(it, color = colors.ink2, style = MaterialTheme.typography.bodySmall) }
     }
 }
 
 @Composable
-private fun NoMatches(product: Product, onClearFilters: () -> Unit) {
-    val colors = PF.colors
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(colors.surface)
-            .padding(22.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+internal fun DemoPricing() {
+    Text(
+        "Demo pricing and stock",
+        style = MaterialTheme.typography.bodySmall,
+        color = PF.colors.ink2
+    )
+}
+
+@Composable
+internal fun OfferOutlineButton(label: String, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap),
+        border = BorderStroke(1.dp, PF.colors.line2),
+        shape = OfferShape
     ) {
-        Text("Not in stock in this combination", color = colors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(6.dp))
-        Text(
-            "No store has ${product.name} with these options right now. Change one to see what's available.",
-            color = colors.ink2,
-            fontSize = 13.5.sp
+        Text(label, Modifier.weight(1f, fill = false))
+        Icon(
+            Icons.AutoMirrored.Outlined.ArrowForward,
+            contentDescription = null,
+            modifier = Modifier.padding(start = 8.dp).size(18.dp)
         )
-        Spacer(Modifier.height(14.dp))
-        GhostButton("Clear options", onClearFilters)
+    }
+}
+
+@Composable
+private fun NoMatches(hasFilters: Boolean, onClear: () -> Unit) {
+    val colors = PF.colors
+    Surface(
+        shape = OfferShape,
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.line),
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OfferSection("No in-stock offers")
+            Text(
+                if (hasFilters) "Change an option or clear your filters to see other offers."
+                else "There are currently no available offers for this product.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.ink2
+            )
+            if (hasFilters) OfferOutlineButton("Clear options", onClear)
+            DemoPricing()
+        }
     }
 }

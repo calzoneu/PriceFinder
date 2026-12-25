@@ -4,11 +4,9 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
 private val Sans = FontFamily.SansSerif
-private val Mono = FontFamily.Monospace
 
 val PriceFinderTypography = Typography(
     headlineLarge = TextStyle(
@@ -59,34 +57,8 @@ val PriceFinderTypography = Typography(
     labelSmall = TextStyle(
         fontFamily = Sans,
         fontWeight = FontWeight.Bold,
-        fontSize = 11.sp,
+        fontSize = 12.sp,
         lineHeight = 14.sp,
         letterSpacing = 1.3.sp
     )
-)
-
-val EyebrowStyle = PriceFinderTypography.labelSmall
-
-val MonoLarge = TextStyle(
-    fontFamily = Mono,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 32.sp,
-    lineHeight = 34.sp,
-    letterSpacing = (-1.2).sp,
-    textAlign = TextAlign.Start
-)
-
-val MonoMedium = TextStyle(
-    fontFamily = Mono,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 17.sp,
-    lineHeight = 20.sp,
-    letterSpacing = (-0.5).sp
-)
-
-val MonoSmall = TextStyle(
-    fontFamily = Mono,
-    fontWeight = FontWeight.Medium,
-    fontSize = 12.sp,
-    lineHeight = 15.sp
 )

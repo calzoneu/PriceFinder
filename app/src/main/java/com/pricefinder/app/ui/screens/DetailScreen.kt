@@ -1,151 +1,143 @@
 package com.pricefinder.app.ui.screens
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.NotificationsNone
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.pricefinder.app.model.Offer
 import com.pricefinder.app.model.Product
 import com.pricefinder.app.model.Ranking
-import com.pricefinder.app.ui.components.IconCircle
-import com.pricefinder.app.ui.components.StoreRow
 import com.pricefinder.app.ui.components.money
-import com.pricefinder.app.ui.theme.MonoMedium
 import com.pricefinder.app.ui.theme.PF
 
 @Composable
 fun DetailScreen(
     product: Product,
     ranking: Ranking,
+    isSaved: Boolean,
     onBack: () -> Unit,
-    onAlert: () -> Unit,
-    onVisitStore: (String) -> Unit
+    onSaved: () -> Unit,
+    onVisitStore: (Offer) -> Unit
 ) {
     val colors = PF.colors
-    val hue = PF.hue(product.category)
-    val all = ranking.live + ranking.unavailable
+    val best = ranking.best
+    val highest = ranking.highest
 
-    Column(Modifier.fillMaxSize()) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        OfferToolbar("Price breakdown", isSaved, onBack, onSaved)
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            IconCircle(Icons.AutoMirrored.Outlined.ArrowBack, "Back", onBack)
-            Text(
-                "Price breakdown",
-                color = colors.ink,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
-            )
-            IconCircle(Icons.Outlined.NotificationsNone, "Price alert", onAlert)
-        }
-
-        if (all.isEmpty()) {
-            Text("Change the options to see a breakdown.", color = colors.ink2, modifier = Modifier.padding(24.dp))
-            return@Column
-        }
-
-        val low = all.minOf { it.price }
-        val high = all.maxOf { it.price }
-        val span = (high - low).coerceAtLeast(0.01)
-        val bestPrice = ranking.best?.price ?: low
-        val savedFraction = (1.0 - (bestPrice - low) / span).coerceIn(0.0, 1.0).toFloat()
-
-        LazyColumn(Modifier.fillMaxSize()) {
             item {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(hue.container)
-                        .padding(20.dp)
-                ) {
-                    Text(product.name, color = hue.onContainer, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Spacer(Modifier.height(14.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                        SpreadStat("Lowest", money(low), hue.content, hue.onContainer)
-                        SpreadStat("Highest", money(high), hue.content, hue.onContainer)
-                        SpreadStat("Gap", money(high - low), hue.content, hue.onContainer)
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    SavingsBar(savedFraction)
-                    Spacer(Modifier.height(8.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "Green is what you avoid paying by buying at ${ranking.best?.store ?: "the cheapest store"}.",
-                        color = hue.content,
-                        fontSize = 12.5.sp
+                        product.name,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = colors.ink,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                    DemoPricing()
+                }
+            }
+            if (best != null && highest != null) {
+                item { PriceRange(best, highest, ranking.saving) }
+                item {
+                    OfferSection(
+                        "Available offers",
+                        "${ranking.live.size} ${if (ranking.live.size == 1) "offer" else "offers"} · Lowest price first"
                     )
                 }
+                items(ranking.live) { offer ->
+                    ComparedOffer(offer, best.price, isLowest = offer.price == best.price) { onVisitStore(offer) }
+                }
+            } else {
+                item {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = OfferShape,
+                        color = colors.surface,
+                        border = BorderStroke(1.dp, colors.line)
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OfferSection("No in-stock offers")
+                            Text(
+                                "Go back to change your options.",
+                                color = colors.ink2,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            OfferOutlineButton("Back to options", onBack)
+                        }
+                    }
+                }
             }
+            if (ranking.unavailable.isNotEmpty()) {
+                item {
+                    OfferSection(
+                        "Sold out",
+                        "${ranking.unavailable.size} ${if (ranking.unavailable.size == 1) "offer" else "offers"}"
+                    )
+                }
+                items(ranking.unavailable) { offer ->
+                    ComparedOffer(offer, referencePrice = null) { onVisitStore(offer) }
+                }
+            }
+        }
+    }
+}
 
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PriceRange(best: Offer, highest: Offer, saving: Double) {
+    val colors = PF.colors
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = colors.accentSoft,
+        shape = OfferShape,
+        border = BorderStroke(1.dp, colors.line2)
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Lowest available price", color = colors.accent, style = MaterialTheme.typography.titleSmall)
+                Text(money(best.price), color = colors.ink, style = MaterialTheme.typography.headlineLarge)
+                Text(best.store, color = colors.ink2, style = MaterialTheme.typography.bodyMedium)
+            }
+            if (saving > 0.005) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Every listing", color = colors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    Text("${all.size} listings", color = colors.ink3, fontSize = 13.sp)
+                    PriceStat("Highest available price", money(highest.price))
+                    PriceStat("Price difference", money(saving))
                 }
             }
-
-            items(all) { offer ->
-                Box(Modifier.padding(vertical = 4.dp)) {
-                    StoreRow(offer = offer, referencePrice = low, dimmed = !offer.isBuyable) { onVisitStore(offer.store) }
-                }
-            }
-
-            item { Spacer(Modifier.height(24.dp)) }
         }
     }
 }
 
 @Composable
-private fun SpreadStat(label: String, value: String, labelColor: Color, valueColor: Color) {
-    Column {
-        Text(label, color = labelColor, fontSize = 12.sp)
-        Text(value, style = MonoMedium, color = valueColor, fontSize = 15.sp)
-    }
-}
-
-@Composable
-private fun SavingsBar(fraction: Float) {
+private fun PriceStat(label: String, value: String) {
     val colors = PF.colors
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(10.dp)
-            .background(colors.surface, RoundedCornerShape(999.dp))
-    ) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .fillMaxWidth(fraction.coerceIn(0.02f, 1f))
-                .fillMaxHeight()
-                .background(colors.good, RoundedCornerShape(999.dp))
-        )
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, color = colors.ink2, style = MaterialTheme.typography.bodySmall)
+        Text(value, color = colors.ink, style = MaterialTheme.typography.titleMedium)
     }
 }

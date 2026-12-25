@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pricefinder.app.PriceRepositoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-25T19:07:17" hostname="DESKTOP-N9NKI8J" time="0.019">
+  <properties/>
+  <testcase name="category sizes are unique and omit one size" classname="com.pricefinder.app.PriceRepositoryTest" time="0.012"/>
+  <testcase name="invalid filters return no results and blank size behaves as no size" classname="com.pricefinder.app.PriceRepositoryTest" time="0.004"/>
+  <testcase name="findProduct returns exact id and null for unknown id" classname="com.pricefinder.app.PriceRepositoryTest" time="0.0"/>
+  <testcase name="results choose the cheapest buyable offer in the requested size" classname="com.pricefinder.app.PriceRepositoryTest" time="0.001"/>
+  <testcase name="results without size use each product cheapest buyable offer" classname="com.pricefinder.app.PriceRepositoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

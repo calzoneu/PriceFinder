@@ -4,29 +4,36 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,22 +46,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.pricefinder.app.data.Catalog
-import com.pricefinder.app.data.PriceRepository
 import com.pricefinder.app.model.Category
-import com.pricefinder.app.model.Product
-import com.pricefinder.app.ui.components.CategoryChip
-import com.pricefinder.app.ui.components.PfChip
-import com.pricefinder.app.ui.components.ProductCard
-import com.pricefinder.app.ui.components.SectionTitle
+import com.pricefinder.app.model.Deal
 import com.pricefinder.app.ui.theme.PF
-
-private const val BRANDS_COLLAPSED = 12
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -63,86 +66,148 @@ fun BrowseScreen(
     query: String,
     category: Category?,
     brand: String?,
-    products: List<Product>,
+    results: List<Deal>,
+    sizes: List<String>,
+    size: String?,
     focusSearch: Boolean,
     onSearchFocused: () -> Unit,
     onQueryChange: (String) -> Unit,
     onCategory: (Category?) -> Unit,
     onBrand: (String?) -> Unit,
+    onSize: (String?) -> Unit,
     onReset: () -> Unit,
     onOpenProduct: (String) -> Unit
 ) {
-    val colors = PF.colors
-    val listLabel = when {
-        query.isNotBlank() -> "${products.size} result${if (products.size == 1) "" else "s"}"
-        category != null -> category.label
-        brand != null -> brand
-        else -> "All products"
+    var activePicker by rememberSaveable { mutableStateOf<String?>(null) }
+    val focusManager = LocalFocusManager.current
+    val filtered = query.isNotBlank() || category != null || brand != null || size != null
+
+    LaunchedEffect(focusSearch) {
+        if (focusSearch && listState.firstVisibleItemIndex > 0) {
+            listState.scrollToItem(0)
+        }
     }
 
-    LazyColumn(state = listState, modifier = Modifier.fillMaxWidth()) {
-        item {
-            Text(
-                "Browse",
-                style = MaterialTheme.typography.headlineMedium,
-                color = colors.ink,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)
-            )
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item(key = "search") {
+            SearchField(query, focusSearch, onSearchFocused, onQueryChange)
         }
-
-        item { SearchField(query, focusSearch, onSearchFocused, onQueryChange) }
-
-        item {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
+        item(key = "filters") {
+            FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 16.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(vertical = 4.dp)
             ) {
-                items(Category.entries) { cat ->
-                    CategoryChip(cat, selected = category == cat) { onCategory(cat) }
+                FilterPickerButton(
+                    label = category?.let { "Category: ${it.label}" } ?: "All categories",
+                    active = category != null,
+                    onClick = {
+                        focusManager.clearFocus()
+                        activePicker = "category"
+                    }
+                )
+                FilterPickerButton(
+                    label = brand?.let { "Brand: $it" } ?: "All brands",
+                    active = brand != null,
+                    onClick = {
+                        focusManager.clearFocus()
+                        activePicker = "brand"
+                    }
+                )
+            }
+        }
+        if (category != null && sizes.isNotEmpty()) {
+            item(key = "sizes-${category.name}") {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = if (size == null) "Size" else "Size · $size",
+                        color = PF.colors.ink,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item { SizeOption("Any size", size == null) { onSize(null) } }
+                        items(sizes, key = { it }) { option ->
+                            SizeOption(option, size == option) { onSize(option) }
+                        }
+                    }
                 }
             }
         }
-
-        if (query.isBlank() && category == null) {
-            item { Spacer(Modifier.height(24.dp)) }
-            item {
-                SectionTitle(
-                    "Brands",
-                    action = if (brand != null) "Clear" else null,
-                    onAction = { onBrand(null) }
-                )
-            }
-            item { BrandChips(brand, onBrand) }
-        }
-
-        item { Spacer(Modifier.height(24.dp)) }
-        item {
-            SectionTitle(
-                listLabel,
-                action = if (query.isNotBlank() || category != null || brand != null) "Reset" else "${products.size}",
-                onAction = onReset
-            )
-        }
-        item { Spacer(Modifier.height(10.dp)) }
-
-        if (products.isEmpty()) {
-            item { EmptyState(onReset) }
-        } else {
-            items(products, key = { it.id }) { product ->
-                val stores = PriceRepository.storeCount(product)
-                Box(Modifier.padding(vertical = 4.dp)) {
-                    ProductCard(
-                        product = product,
-                        subtitle = "${product.brand} · $stores stores",
-                        price = PriceRepository.lowestPrice(product),
-                        onClick = { onOpenProduct(product.id) }
+        item(key = "summary") {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = PF.tap),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = resultCount(results.size, "result"),
+                        color = PF.colors.ink,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
+                    )
+                    if (filtered && results.isNotEmpty()) {
+                        TextButton(onClick = onReset, modifier = Modifier.heightIn(min = PF.tap)) {
+                            Text("Clear filters", color = PF.colors.accent)
+                        }
+                    }
+                }
+                if (results.isNotEmpty()) {
+                    Text(
+                        text = if (size == null) "Demo prices and stock" else "Demo prices and stock · Lowest price first",
+                        color = PF.colors.ink2,
+                        style = MaterialTheme.typography.bodySmall
                     )
                 }
             }
         }
+        if (results.isEmpty()) {
+            item(key = "empty") {
+                CatalogEmptyState(
+                    title = "No matching products",
+                    message = "Try a different search or clear your filters.",
+                    action = "Clear filters",
+                    onAction = onReset
+                )
+            }
+        }
+        items(results, key = { it.product.id }) { result ->
+            CatalogOfferRow(result, fromPrice = size == null, onOpen = { onOpenProduct(result.product.id) })
+        }
+    }
 
-        item { Spacer(Modifier.height(24.dp)) }
+    when (activePicker) {
+        "category" -> FilterPickerDialog(
+            title = "Category",
+            allLabel = "All categories",
+            options = Category.entries,
+            selected = category,
+            label = { it.label },
+            onDismiss = { activePicker = null },
+            onSelect = onCategory
+        )
+        "brand" -> FilterPickerDialog(
+            title = "Brand",
+            allLabel = "All brands",
+            options = remember(category) {
+                if (category == null) Catalog.brands else Catalog.products
+                    .filter { it.category == category }
+                    .map { it.brand }
+                    .distinct()
+                    .sorted()
+            },
+            selected = brand,
+            label = { it },
+            onDismiss = { activePicker = null },
+            onSelect = onBrand,
+            searchable = true
+        )
     }
 }
 
@@ -155,100 +220,182 @@ private fun SearchField(
 ) {
     val colors = PF.colors
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(focus) {
         if (focus) {
             focusRequester.requestFocus()
             onFocused()
         }
     }
+
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        label = { Text("Search products") },
+        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+        trailingIcon = if (query.isNotEmpty()) {
+            {
+                IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                }
+            }
+        } else null,
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        shape = PF.shape,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = colors.accent,
+            unfocusedBorderColor = colors.line2
+        ),
+        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
+    )
+}
+
+@Composable
+internal fun FilterPickerButton(label: String, active: Boolean, onClick: () -> Unit) {
+    val colors = PF.colors
+    val shape = PF.shape
+    Row(
+        modifier = Modifier
+            .heightIn(min = PF.tap)
+            .clip(shape)
+            .background(if (active) colors.accentSoft else colors.surface)
+            .border(1.dp, if (active) colors.accent else colors.line, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            color = if (active) colors.accent else colors.ink,
+            style = MaterialTheme.typography.labelLarge
+        )
+        Icon(
+            Icons.Outlined.KeyboardArrowDown,
+            contentDescription = null,
+            tint = if (active) colors.accent else colors.ink2,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@Composable
+private fun SizeOption(label: String, selected: Boolean, onClick: () -> Unit) {
+    val colors = PF.colors
+    val shape = PF.shape
+    Row(
+        modifier = Modifier
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(shape)
+            .background(if (selected) colors.accent else colors.surface)
+            .border(1.dp, if (selected) colors.accent else colors.line, shape)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (selected) {
+            Icon(
+                Icons.Outlined.Check,
+                contentDescription = null,
+                tint = colors.onAccent,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+        Text(
+            text = label,
+            color = if (selected) colors.onAccent else colors.ink,
+            style = MaterialTheme.typography.labelLarge
+        )
+    }
+}
+
+@Composable
+internal fun <T : Any> FilterPickerDialog(
+    title: String,
+    allLabel: String,
+    options: List<T>,
+    selected: T?,
+    label: (T) -> String,
+    onDismiss: () -> Unit,
+    onSelect: (T?) -> Unit,
+    searchable: Boolean = false
+) {
+    val colors = PF.colors
+    var search by rememberSaveable { mutableStateOf("") }
+    val visibleOptions = options.filter { label(it).contains(search.trim(), ignoreCase = true) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = PF.shape,
+        containerColor = colors.surface,
+        titleContentColor = colors.ink,
+        title = { Text(title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (searchable) {
+                    OutlinedTextField(
+                        value = search,
+                        onValueChange = { search = it },
+                        label = { Text("Find a brand") },
+                        singleLine = true,
+                        shape = PF.shape,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                LazyColumn(Modifier.heightIn(max = 320.dp)) {
+                    if (search.isBlank()) {
+                        item {
+                            FilterChoice(allLabel, selected == null) {
+                                if (selected != null) onSelect(null)
+                                onDismiss()
+                            }
+                        }
+                    }
+                    items(visibleOptions) { option ->
+                        FilterChoice(label(option), selected == option) {
+                            if (selected != option) onSelect(option)
+                            onDismiss()
+                        }
+                    }
+                    if (visibleOptions.isEmpty()) {
+                        item { Text("No matching options", color = colors.ink2, modifier = Modifier.padding(12.dp)) }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = PF.tap)) {
+                Text("Cancel", color = colors.accent)
+            }
+        }
+    )
+}
+
+@Composable
+private fun FilterChoice(label: String, selected: Boolean, onClick: () -> Unit) {
+    val colors = PF.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 14.dp)
-            .clip(RoundedCornerShape(999.dp))
-            .background(colors.surface)
-            .border(1.dp, colors.line, RoundedCornerShape(999.dp))
-            .padding(start = 18.dp, end = 8.dp)
-            .height(52.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(20.dp))
-        Box(Modifier.weight(1f)) {
-            if (query.isEmpty()) {
-                Text("Search products, brands, colours", color = colors.ink3, fontSize = 15.sp, maxLines = 1)
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
-                textStyle = TextStyle(color = colors.ink, fontSize = 15.sp),
-                cursorBrush = SolidColor(colors.ink),
-                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
-            )
-        }
-        if (query.isNotEmpty()) {
-            Box(
-                Modifier
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .clickable { onQueryChange("") },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Outlined.Close, contentDescription = "Clear search", tint = colors.ink3, modifier = Modifier.size(18.dp))
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun BrandChips(brand: String?, onBrand: (String?) -> Unit) {
-    var showAll by rememberSaveable { mutableStateOf(false) }
-    val all = Catalog.brands
-    val shown = if (showAll) all else {
-
-        val top = all.take(BRANDS_COLLAPSED)
-        if (brand != null && brand !in top) top + brand else top
-    }
-    FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp),
+            .heightIn(min = PF.tap)
+            .clip(PF.shape)
+            .background(if (selected) colors.accentSoft else colors.surface)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        shown.forEach { b -> PfChip(b, selected = brand == b, onClick = { onBrand(b) }) }
-        if (all.size > BRANDS_COLLAPSED) {
-            PfChip(
-                if (showAll) "Show fewer" else "+${all.size - BRANDS_COLLAPSED} more",
-                selected = false,
-                onClick = { showAll = !showAll }
-            )
-        }
-    }
-}
-
-@Composable
-private fun EmptyState(onReset: () -> Unit) {
-    val colors = PF.colors
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(colors.surface)
-            .padding(22.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("🔎", fontSize = 34.sp)
-        Spacer(Modifier.height(8.dp))
-        Text("No matches", color = colors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(4.dp))
         Text(
-            "Try a brand like “Carhartt”, a colour like “rose gold”, or a type like “chain”.",
-            color = colors.ink2,
-            fontSize = 13.5.sp
+            label,
+            modifier = Modifier.weight(1f),
+            color = colors.ink,
+            style = MaterialTheme.typography.bodyMedium
         )
-        Spacer(Modifier.height(14.dp))
-        PfChip("Show everything", selected = true, onClick = onReset)
+        if (selected) {
+            Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.accent)
+        }
     }
 }
